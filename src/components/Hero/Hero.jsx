@@ -1,329 +1,161 @@
-import { useRef, useEffect } from 'react'
-import { Box, Text, Flex, VStack, HStack, Image, useToken } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import MatchBox from './MatchBox'
+import { Box, Image, Text } from '@chakra-ui/react'
+import { keyframes } from '@emotion/react'
 import { playerData } from '../../data/playerData'
-import useMatches from '../../hooks/useMatches'
-import heroBg from '@assets/polaco3.webp'
-import heroBg2 from '@assets/polaco2.webp'
-import '../../styles/globals.css'
+import useSeasonStats from '../../hooks/useSeasonStats'
+import { EASE } from '../../lib/ui'
 
-gsap.registerPlugin(ScrollTrigger)
+// ─── Hero "Dorsal gigante" ───────────────────────────────────────────
+// El dorsal en contorno ocupa toda la pantalla y el jugador sale por delante.
+// Nombre abajo a la izquierda y ficha a la derecha (abajo, en tres columnas,
+// en mobile).
 
-const MotionBox = motion(Box)
+const numIn    = keyframes`from{opacity:0;transform:translate(-50%,-46%) scale(1.12)}`
+const playerIn = keyframes`from{opacity:0;transform:translate(-50%,8%)}`
+const rise     = keyframes`from{opacity:0;transform:translateY(28px)}`
+const cue = keyframes`
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}`
 
-function PlayerPanel() {
-  const [amber] = useToken('colors', ['brand.amber'])
-  return (
-    <Flex
-      direction={'row'}
-      justifyContent={'flex-start'}
-      alignItems={'flex-start' }
-      gap={4}
-      fontFamily='heading'
-      fontWeight="bold"
-    >
-      <Text
-        className="player-number"
-        fontFamily='heading'
-        fontWeight="bold"
-        fontSize={{ base: '28vw', md: '16vw', lg: '10vw' }}
-        lineHeight={0.9}
-        color="brand.gray2"
-      // sx={{ WebkitTextStroke: `2px #e7e5e591` }}
-      >
-        {playerData.number}
-      </Text>
-      <Box w={'1px'} h={{ base: '80px', md: '100px' }} bg="brand.amber" mt={{ base: 6, md: 8 }}/>
-      <Flex id="player-info-text" direction={'column'} justifyContent={'flex-start'} gap={1} mt={{ base: 6, md: 8 }}>
-        <Flex gap={1} justifyContent='flex-start' alignItems={{ base: 'flex-start', md: 'center' }} direction={{ base: 'column', md: 'row' }}>
-          <Text className='text-title' fontSize={{ base: '9px', md: "10px" }} color="brand.bone"
-            textTransform="uppercase" letterSpacing="widest">
-            Posición
-          </Text>
-          <Text className='text-title' fontSize={{ base: '9px', md: "12px" }} color="brand.dorado"
-            fontWeight="700" textTransform="uppercase" letterSpacing={{ base: "none", md: "widest" }}>
-            {playerData.position}
-          </Text>
-        </Flex>
-        <Flex justifyContent={'flex-start'} alignItems='center' gap={{ base: '10px', md: '14px' }}>
-          <Image src={playerData.nationalityFlag} w={{ base: '15px', md: '25px' }} />
-          <Text className='text' mb={'-5px'} fontSize={{ base: 'xs', md: "md" }} color="brand.amber" letterSpacing="wider">
-            {playerData.nationality}
-          </Text>
-        </Flex>
-        <Flex justifyContent={{ base: 'flex-end', md: 'flex-start' }} alignItems={'flex-end'} gap={{ base: '8px', md: '10px' }} spacing={1} mt={'3px'} ml={-1}>
-          <Image src={playerData.logoCurrentClub} ml={{ base: '2px', md: 'none' }} w={{ base: '20px', md: '30px' }} h={{ base: '20px', md: '30px' }} />
-          <Text className='text' fontSize={{ base: 'xs', md: "md" }} color="brand.amber" letterSpacing="wider">
-            {playerData.currentClub}
-          </Text>
-        </Flex>
-      </Flex>
-    </Flex>
-  )
+const riseIn = (delay) => ({ animation: `${rise} 1s ${EASE} ${delay}s both` })
+
+const LANDSCAPE = '@media (orientation: landscape) and (max-height: 540px)'
+
+const heroSx = {
+  // Alto estable en mobile: svh no cambia cuando el navegador oculta su barra
+  '--sv': '1vh',
+  '@supports (height: 1svh)': { '--sv': '1svh' },
+  position: 'relative',
+  height: 'calc(100 * var(--sv))',
+  minHeight: '560px',
+  overflow: 'hidden',
+  background: 'radial-gradient(70% 60% at 55% 45%, #2A1A16 0%, var(--chakra-colors-brand-dark) 70%)',
+
+  '.num': {
+    position: 'absolute', left: '50%', top: '38%', zIndex: 1,
+    transform: 'translate(-50%,-50%)',
+    fontWeight: 700, lineHeight: 0.8, fontSize: 'min(88vh, 150vw)',
+    color: 'transparent', WebkitTextStroke: '2px var(--chakra-colors-brand-amber)', opacity: 0.9,
+    userSelect: 'none', animation: `${numIn} 1.6s ${EASE} both`,
+  },
+  '.num.fill': { zIndex: 0, color: 'brand.amber', WebkitTextStroke: 0, opacity: 0.07, animationDelay: '.1s' },
+  '.player': {
+    position: 'absolute', left: '50%', bottom: '27%', zIndex: 3, transform: 'translateX(-50%)',
+    width: 'min(98vw, calc(50 * var(--sv)))', height: 'auto', maxWidth: 'none',
+    filter: 'drop-shadow(0 30px 60px #000a)', animation: `${playerIn} 1.4s ${EASE} .35s both`,
+  },
+  '.shade': {
+    position: 'absolute', inset: 'auto 0 0 0', height: '50%', zIndex: 4,
+    background: 'linear-gradient(transparent, var(--chakra-colors-brand-dark) 85%)',
+  },
+  '.name': { position: 'absolute', left: '20px', right: '20px', bottom: 'calc(14% + 8px)', zIndex: 6 },
+  '.n1, .n2': { display: 'block' },
+  '.n1': { fontSize: 'clamp(28px, 3.2vw, 52px)', letterSpacing: '.06em', color: 'white' },
+  '.n2': { fontSize: '21vw', letterSpacing: '.01em', color: 'brand.amber' },
+  '.ficha': {
+    position: 'absolute', left: '20px', right: '20px', bottom: '24px', zIndex: 6,
+    display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px',
+  },
+  '.row': { borderTop: '1px solid #ff6a2b40', paddingTop: '10px' },
+  '.row small': { display: 'block', marginBottom: '6px', fontSize: '10px', letterSpacing: '.2em', textTransform: 'uppercase', color: 'brand.gray' },
+  '.row strong': { display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, lineHeight: 1.2, color: 'white' },
+  '.row img': { width: '18px', height: '18px', objectFit: 'contain' },
+  '.row.dorsal, .cue': { display: 'none' },
+
+  '@media (min-width: 62em)': {
+    '.num': { left: '52%', top: '50%', fontSize: 'min(118vh, 92vw)' },
+    '.player': { left: '53%', bottom: 0, width: 'auto', height: '92%' },
+    '.shade': { height: '38%' },
+    '.name': { left: '60px', right: 'auto', bottom: '9%' },
+    '.n2': { fontSize: 'clamp(64px, 8.6vw, 150px)' },
+    '.ficha': {
+      left: 'auto', right: '60px', top: '50%', bottom: 'auto', transform: 'translateY(-50%)',
+      width: '230px', gridTemplateColumns: '1fr', gap: '22px',
+    },
+    '.row small': { letterSpacing: '.25em' },
+    '.row strong': { fontSize: '20px', gap: '10px' },
+    '.row img': { width: '26px', height: '26px' },
+    '.row.dorsal': { display: 'block' },
+    '.cue': { display: 'block' },
+  },
+
+  // Celular en horizontal: versión compacta del layout de escritorio
+  [LANDSCAPE]: {
+    minHeight: '300px',
+    '.num': { left: '52%', top: '50%', fontSize: '118vh' },
+    '.player': { left: '53%', bottom: 0, width: 'auto', height: '88%' },
+    '.shade': { height: '38%' },
+    '.name': { left: '20px', right: 'auto', bottom: '9%' },
+    '.n1': { fontSize: '7vh' },
+    '.n2': { fontSize: '19vh' },
+    '.ficha': {
+      left: 'auto', right: '20px', top: '56%', bottom: 'auto', transform: 'translateY(-50%)',
+      width: '160px', gridTemplateColumns: '1fr', gap: '10px',
+    },
+    '.row strong': { fontSize: '14px' },
+    '.row img': { width: '18px', height: '18px' },
+    '.row.dorsal, .cue': { display: 'none' },
+  },
+
+  '@media (prefers-reduced-motion: reduce)': { '&, & *, & *::after': { animation: 'none !important' } },
+}
+
+// "45 PJ · 8.4": totales de API-Football si están, si no los fijos de playerData
+function seasonSummary(season) {
+  const fixed = (label) => playerData.seasonStats.find((s) => s.label === label)?.value
+  const games = season ? season.partidos : fixed('Partidos')
+  const rating = season ? season.rating?.toFixed?.(1) : fixed('Valoración')
+  return [games != null && `${games} PJ`, rating].filter(Boolean).join(' · ')
 }
 
 export default function Hero() {
-  const outerRef     = useRef(null)
-  const containerRef = useRef(null)
-  const photoRef     = useRef(null)
-  const line1Ref     = useRef(null)
-  const line2Ref     = useRef(null)
-  const vignetteRef  = useRef(null)
-  const { matches }  = useMatches()
-  const [amber, bgRef] = useToken('colors', ['brand.amber', 'brand.bgRef'])
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo([line1Ref.current, line2Ref.current],
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'expo.out', delay: 0.4 }
-      )
-      gsap.fromTo(photoRef.current,
-        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 1.5, ease: 'power3.out', delay: 0.6 }
-      )
-    }, containerRef)
-    return () => ctx.revert()
-  }, [])
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(vignetteRef.current,
-        { opacity: 0.15 },
-        {
-          opacity: 0.75,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: outerRef.current,
-            start: 'top top',
-            end: '+=80vh',
-            scrub: 1.2,
-          },
-        }
-      )
-    }, outerRef)
-    return () => ctx.revert()
-  }, [])
+  const season = useSeasonStats()
+  const summary = seasonSummary(season)
 
   return (
-    <Box ref={outerRef} h="200vh" position="relative" zIndex={1} id= 'hero'>
-      <Box
-        ref={containerRef}
-        position="sticky"
-        top={0}
-        h="100vh"
-        overflow="hidden"
-        bg="brand.dark"
-        sx={{
-          maskImage: 'linear-gradient(black 90%, transparent)',
-          WebkitMaskImage: 'linear-gradient(black 90%, transparent)',
-          // dvh evita el salto al colapsar la barra del navegador en mobile; vh queda de fallback
-          '@supports (height: 100dvh)': { height: '100dvh' },
-        }}
-      >
-        {/* Foto de fondo — fundida con el fondo */}
-        <Box
-          position="absolute"
-          inset={0}
-          zIndex={0}
-          pointerEvents="none"
-          display="flex"
-          justifyContent="center"
-          alignItems={{ base: 'flex-end', md: 'flex-start' }}
-          mt={{ base: 20, md: 12 }}
-          ml={{ base: '0%', md: '0%' }}
-          sx={{
-            maskImage:
-              'radial-gradient(120% 90% at 50% 30%, black 35%, transparent 78%)',
-            WebkitMaskImage:
-              'radial-gradient(120% 90% at 50% 30%, black 35%, transparent 78%)',
-          }}
-        >
-           <Image
-            className="hero-bg2"
-            position="absolute"
-            top={{ base: '260px', md: 80 }}
-            left={0}
-            right={80}
-            bottom={0}
-            m={{ base: '0px', md: 'auto' }}
-            src={heroBg2}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            zIndex={1}
-            w={{ base: '900px', md: '50vw' }}
-            h={{ base: '450px', md: '100%' }}
-            objectFit={{ base: 'cover', md: 'contain' }}
-            objectPosition={{ base: 'center top', md: 'center top' }}
-            opacity={{ base: 0.21, lg: 0.20 }}
-            filter="grayscale(100%) contrast(1.05)"
-            sx={{
-              mixBlendMode: 'luminosity',
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 18%)',
-            }}
-          />
-          <Image
-            className="hero-bg1"
-            display={{ base: 'none', md: 'block' }}
-            src={heroBg}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            zIndex={1}
-            w={{ base: '1650px', md: '30vw' }}
-            h={{ base: '800px', md: 'auto' }}
-            objectFit={{ base: 'contain', md: 'contain' }}
-            objectPosition={{ base: 'center top', md: 'center top' }}
-            opacity={{ base: 0.21, lg: 0.20 }}
-            filter="grayscale(100%) contrast(1.05)"
-            sx={{ mixBlendMode: 'luminosity' }}
-            mr={{ base: '-400px', md: '-1000px' }}
-            mb={{ base: '-100px', md: 0 }}
-          />
-         
+    <Box as="section" id="hero" sx={heroSx}>
+      <div className="num fill" aria-hidden="true">{playerData.number}</div>
+      <div className="num" aria-hidden="true">{playerData.number}</div>
+      <Image className="player" src={playerData.image} alt={playerData.imageAlt} fetchpriority="high" />
+      <div className="shade" />
+
+      <div className="name">
+        <Box as="h1" fontWeight="bold" lineHeight={0.9} textTransform="uppercase">
+          <Box as="span" className="n1" sx={riseIn(0.5)}>{playerData.name}</Box>{' '}
+          <Box as="span" className="n2" sx={riseIn(0.6)}>{playerData.fullName}</Box>
         </Box>
-        
-        {/* Player photo */}
-        <Box
-          className="player-photo-container"
-          position="absolute"
-          inset={0}
-          zIndex={{base: 3, md: 5,  lg:9}}
-          pl={{ base: '2%', lg: '12%' }}
-          pt={{ base: '23%', lg: '5%' }}
-          display="flex"
-          justifyContent={{ base: 'flex-start', lg: 'center' }}
-          alignItems={{ base: 'flex-start', lg: 'flex-start' }}
-          pointerEvents="none"
-        >
-          <Box
-            ref={photoRef}
-            h={{ base: '87vh', lg: '90vh' }}                               
-            style={{ clipPath: 'inset(100% 0 0 0)', opacity: 0 }}
-          >
-            <Image
-              className="player-photo"
-              src={playerData.image}
-              alt={`${playerData.displayName}, ${playerData.position.toLowerCase()} profesional de ${playerData.currentClub}`}
-              h={{ base: '100%', lg: '100%' }}
-              w={{ base: '98vw', lg: '30vw' }}
-              objectFit="contain"
-              objectPosition="bottom center"
-              draggable={false}
-            />
+        <Text mt="14px" display="flex" alignItems="center" gap="12px" fontSize="13px" fontWeight="bold" letterSpacing="0.25em"
+          textTransform="uppercase" color="brand.dorado" sx={riseIn(0.8)} _before={{ content: '""', w: '40px', h: '2px', bg: 'currentColor' }}>
+          {playerData.position}
+        </Text>
+      </div>
+
+      <div className="ficha">
+        <Box className="row dorsal" sx={riseIn(0.7)}>
+          <small>Dorsal</small>
+          <Text as="span" fontSize="40px" fontWeight="bold" lineHeight={1.1} color="brand.amber">#{playerData.number}</Text>
+        </Box>
+        <Box className="row" sx={riseIn(0.8)}>
+          <small>Club</small>
+          <strong><img src={playerData.logoCurrentClub} alt="" />{playerData.currentClub}</strong>
+        </Box>
+        <Box className="row" sx={riseIn(0.9)}>
+          <small>Nacionalidad</small>
+          <strong><img src={playerData.nationalityFlag} alt="" />{playerData.nationality}</strong>
+        </Box>
+        {summary && (
+          <Box className="row" sx={riseIn(1)}>
+            <small>Temporada</small>
+            <strong>{summary}</strong>
           </Box>
-        </Box>
+        )}
+      </div>
 
-        {/* Visible name text */}
-        <Box
-          className='player-name-container'
-          position="absolute"
-          inset={0}
-          zIndex={2}
-          pointerEvents="none"
-          display="flex"
-          flexDir="column"
-          alignItems='flex-start'
-          justifyContent={{ base: 'flex-start', md: 'flex-start' }}
-          pt={{ base: '50%', sm: '40%', lg: '10%' }}
-          ml={{ base: 0, md: '20%' }}
-        >
-          <Flex 
-          direction="column" 
-          as="h1" 
-          overflow="hidden"
-          justifyContent={{ base: 'center', md: 'flex-start' }}
-          alignItems={{ base: 'flex-start', md: 'flex-end' }}
-          >
-            <Text
-              ref={line2Ref}
-              className="player-name"
-              as="span"
-              display="block"
-              fontFamily='Technor'
-              fontWeight="bold"
-              fontSize={{ base: '24vw', sm: '20vw', md: '16vw', lg: '17vw' }}
-              letterSpacing="2px"
-              color="transparent"
-              lineHeight={0.9}
-              style={{ opacity: 0 }}
-              sx={{ WebkitTextStroke: `2px ${amber}` }}
-              pl={{ base: 2, md: 0 }}
-            >
-              {playerData.fullName}
-            </Text>
-              <Text
-                ref={line1Ref}
-                as="span"
-                display="block"
-                fontFamily='Technor-Bold'
-                letterSpacing="2px"
-                textTransform="uppercase"
-                fontSize={{ base: '15vw', md: '16vw', lg: '10vw' }}
-                color="brand.amber"
-                lineHeight={0.9}
-                style={{ opacity: 0 }}
-                ml={{ base: 2, md: 0 }}
-                mt={{ base: '-10px', md: '-40px' }}
-              >
-                {playerData.name}
-              </Text>            
-
-            
-          </Flex>
-        </Box>
-        {/* Player info — bottom left */}
-        <Box
-          className="player-info"
-          position="absolute"
-          left={{ base: '2%', lg: '20%' }}
-          top={{ base: '16%', md: '52%', lg: '49%' }}
-          zIndex={15}
-        >
-          <PlayerPanel />
-        </Box>
-
-        {/* MatchBox desktop */}
-        <Box
-          position="absolute"
-          bottom="12%"
-          right={0}
-          top={{ base: 'auto', lg: '20%' }}
-          zIndex={10}
-          display={{ base: 'none', lg: 'block' }}
-        >
-          <MatchBox last={matches.last} next={matches.next} variant="card" />
-        </Box>
-
-        {/* MatchBox mobile */}
-        <Box
-          position="absolute"
-          bottom={{base:"30px",md:"40px"}}
-          left={0}
-          right={0}
-          zIndex={15}
-          display={{ base: 'block', lg: 'none' }}
-        >
-          <MatchBox last={matches.last} next={matches.next} variant="strip" />
-        </Box>
-
-
-
-        {/* Vignette */}
-        <Box
-          ref={vignetteRef}
-          position="absolute"
-          inset={0}
-          zIndex={20}
-          background="radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.65) 100%)"
-          pointerEvents="none"
-          style={{ opacity: 0.15 }}
-        />
+      <Box className="cue" aria-hidden="true" position="absolute" left="50%" bottom="22px" transform="translateX(-50%)" zIndex={7}
+        fontSize="10px" letterSpacing="0.3em" color="brand.gray"
+        _after={{ content: '""', display: 'block', w: '1px', h: '28px', mt: 2, mx: 'auto', bg: 'brand.amber', animation: `${cue} 1.8s ${EASE} infinite` }}>
+        SCROLL
       </Box>
     </Box>
   )

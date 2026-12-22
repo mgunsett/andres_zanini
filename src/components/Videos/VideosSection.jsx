@@ -1,308 +1,177 @@
-import { useRef, useEffect, useState } from 'react'
-import { Box, Flex, Text, AspectRatio } from '@chakra-ui/react'
+import { useCallback, useRef, useState } from 'react'
+import { AspectRatio, Box, Flex, Grid, Image, Text } from '@chakra-ui/react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { FaPlay } from 'react-icons/fa'
+import { FiX } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
-import useScrubReveal from '../../hooks/useScrubReveal'
-import { VideoCard } from './VideoCard'
+import useOverlay from '../../hooks/useOverlay'
+import useReveal from '../../hooks/useReveal'
+import { EASE, fine, focusRing, sectionPx, sectionPy } from '../../lib/ui'
+import SectionHeading from '../UI/SectionHeading'
 
-gsap.registerPlugin(ScrollTrigger)
+// ─── Videos "Temporadas" ─────────────────────────────────────────────
+// Cada video bajo su año gigante, con el escudo del club. El primero (el más
+// reciente) va relleno y los demás en contorno. Se abren en un visor propio.
 
 const MotionBox = motion(Box)
 
-export default function VideosSection() {
-  const videos = playerData.videos
-
-  const ghostRef = useRef(null)
-  const wrapRef = useRef(null)
-  const sliderRef = useRef(null)
-
-  const [active, setActive] = useState(0)
-  const [openVideo, setOpenVideo] = useState(null)
-
-  const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-
-  useScrubReveal(sectionRef, {
-    elements: [{ ref: headerRef, fromVars: { y: 50, opacity: 0 }, vars: { y: 0, opacity: 1 } }],
-    start: 'top 80%',
-    end: 'top 40%',
-  })
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headerRef.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: headerRef.current, start: 'top 85%', once: true },
-        }
-      )
-
-      const cards = gsap.utils.toArray('.video-card', wrapRef.current)
-      if (reduced) {
-        gsap.set(cards, { autoAlpha: 1, y: 0 })
-      } else {
-        gsap.fromTo(
-          cards,
-          { y: 55, autoAlpha: 0, rotateX: 6, transformPerspective: 1200 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            rotateX: 0,
-            duration: 1.1,
-            ease: 'power3.out',
-            stagger: 0.12,
-            scrollTrigger: { trigger: wrapRef.current, start: 'top 82%', once: true },
-          }
-        )
-      }
-
-      if (!reduced && ghostRef.current) {
-        gsap.to(ghostRef.current, {
-          yPercent: -18,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        })
-      }
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
-
-  useEffect(() => {
-    if (!openVideo) return
-    const onKey = (e) => e.key === 'Escape' && setOpenVideo(null)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [openVideo])
-
-  // slider mobile: detectar card activa según el scroll
-  const handleScroll = () => {
-    const el = sliderRef.current
-    if (!el || !el.children.length) return
-    const style = getComputedStyle(el)
-    const gap = parseFloat(style.columnGap || style.gap || '0') || 0
-    const itemW = el.children[0].offsetWidth + gap
-    if (!itemW) return
-    setActive(Math.round(el.scrollLeft / itemW))
-  }
-
-  const goTo = (i) => {
-    const el = sliderRef.current
-    el?.children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-  }
-
-  if (!videos.length) return null
-
+function SeasonVideo({ video, first, onOpen }) {
   return (
-    <Box
-      as="section"
-      id="videos"
-      ref={sectionRef}
-      position="relative"
-      minH="100vh"
-      bg="brand.dark"
-      px={{ base: 2, md: 12, lg: 40 }}
-      pt={{ base: 20, md: '10%' }}
-      pb={{ base: 12, md: '10%' }}
-      overflow="hidden"
-    >
-      {/* glows ambientales */}
+    <Box data-reveal>
+      <Flex align="flex-end" justify="space-between" pb={3} mb={{ base: 4, md: '18px' }} borderBottom="1px solid" borderColor="brand.amberLight">
+        <Text
+          aria-hidden="true"
+          fontFamily="heading"
+          fontWeight="bold"
+          fontSize={{ base: '96px', md: 'clamp(70px, 10vw, 150px)' }}
+          lineHeight={0.85}
+          color={first ? 'brand.amber' : 'transparent'}
+          sx={first ? undefined : { WebkitTextStroke: '1.5px var(--chakra-colors-brand-amber)' }}
+        >
+          '{video.year}
+        </Text>
+        <Box textAlign="right">
+          <Image src={video.clubLogo} alt="" boxSize="40px" objectFit="contain" ml="auto" loading="lazy" />
+          <Text mt={2} ml="auto" maxW={{ base: 'none', md: '13ch', xl: 'none' }} fontSize="11px" letterSpacing="0.16em" color="brand.gray" textTransform="uppercase">{video.club}</Text>
+        </Box>
+      </Flex>
+
       <Box
-        position="absolute"
-        top={{ base: '10%', md: '-5%' }}
-        right="-12%"
-        w="55vw"
-        h="55vw"
-        background="radial-gradient(ellipse, rgba(189,167,142,0.16) 0%, transparent 70%)"
-        pointerEvents="none"
-      />
-
-      {/* número fantasma gigante (dorsal) */}
-      <Text
-        ref={ghostRef}
-        aria-hidden
-        position="absolute"
-        top={{ base: '10%', md: '12%' }}
-        right={{ base: '-15%', md: '8%' }}
-        fontFamily="heading"
-        fontSize={{ base: '80vw', md: '40vw' }}
-        lineHeight={0.8}
-        color="transparent"
-        pointerEvents="none"
-        userSelect="none"
-        zIndex={0}
-        sx={{ WebkitTextStroke: '1.5px rgba(189,167,142,0.14)' }}
+        as="button"
+        type="button"
+        onClick={() => onOpen(video)}
+        aria-label={`Ver video: ${video.title}, ${video.club}`}
+        position="relative"
+        display="block"
+        w="100%"
+        overflow="hidden"
+        bg="black"
+        color="white"
+        textAlign="left"
+        _focusVisible={focusRing}
+        sx={{
+          aspectRatio: { base: '4 / 4.4', md: '4 / 5' },
+          ...fine({
+            '&:hover .cover': { transform: 'scale(1.05)' },
+            '&:hover .play': { transform: 'scale(1.1)' },
+          }),
+        }}
       >
-        {playerData.number}
-      </Text>
-
-      <Box maxW="1240px" mx="auto" position="relative" zIndex={1}>
-        {/* ── Header ── */}
-        <Flex direction="column" align="flex-start" justify="flex-start" ref={headerRef} mb={{ base: 8, md: 12 }} ml={{ base: 0, md: '-30px', lg: '-90px' }}>
-          <Text fontFamily='mono' fontSize="10px" color="brand.bone" textTransform="uppercase" letterSpacing="widest">
-            HIGHLIGHTS
-          </Text>
-          <Text as="h2" fontFamily='heading' fontWeight="bold" fontSize={{ base: '4xl', lg: '5xl' }} color="brand.amber" lineHeight={1}>
-            Videos
-          </Text>
+        <Image className="cover" src={video.cover} alt="" loading="lazy" w="100%" h="100%" objectFit="cover" transition={`transform .6s ${EASE}`} />
+        <Box position="absolute" inset={0} bg="linear-gradient(transparent 50%, rgba(11,8,9,0.94))" />
+        <Flex
+          className="play"
+          position="absolute"
+          top={4}
+          right={4}
+          boxSize="54px"
+          borderRadius="full"
+          align="center"
+          justify="center"
+          bg="rgba(11,8,9,0.8)"
+          border="1.5px solid"
+          borderColor="white"
+          transition={`transform .3s ${EASE}`}
+        >
+          <Box as={FaPlay} fontSize="16px" ml="3px" />
         </Flex>
-
-        {/* ── Cards ── */}
-        <Box ref={wrapRef} position="relative" ml={{ base: 2, md: '0'}}>
-          {/* Desktop: en fila */}
-          <Flex display={{ base: 'none', md: 'flex' }} justify="center" align="stretch" gap={{ md: 5, lg: 12 }}>
-            {videos.map((v, i) => (
-              <Box key={v.id} flex="1 1 0" maxW={{ md: '300px', lg: '340px' }}>
-                <VideoCard video={v} index={i} onOpen={setOpenVideo} />
-              </Box>
-            ))}
-          </Flex>
-
-          {/* Mobile: slider con swipe */}
-          <Box display={{ base: 'block', md: 'none' }}>
-            <Flex
-              ref={sliderRef}
-              onScroll={handleScroll}
-              overflowX="auto"
-              scrollSnapType="x mandatory"
-              bg="transparent"
-              gap={4}
-              px="0%"
-              sx={{
-                scrollbarWidth: 'none',
-                '::-webkit-scrollbar': { display: 'none' },
-                WebkitOverflowScrolling: 'touch',
-              }}
-            >
-              {videos.map((v, i) => (
-                <Box key={v.id} flex="0 0 82%" scrollSnapAlign="center">
-                  <VideoCard video={v} index={i} onOpen={setOpenVideo} />
-                </Box>
-              ))}
-            </Flex>
-
-            {/* flechas indicadoras */}
-            <Flex justify="center" align="center" gap={5} mt={6}>
-              <Box
-                as="button"
-                aria-label="Video anterior"
-                onClick={() => goTo(active - 1)}
-                isDisabled={active === 0}
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                color={active === 0 ? 'whiteAlpha.300' : 'brand.amber'}
-                pointerEvents={active === 0 ? 'none' : 'auto'}
-                transition="color 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1)"
-                _active={{ transform: 'translateX(-3px)' }}
-              >
-                <Box as={FiChevronLeft} fontSize="22px" />
-              </Box>
-
-              <Text fontFamily="mono" fontSize="11px" color="whiteAlpha.700" letterSpacing="wider" minW="42px" textAlign="center">
-                {String(active + 1).padStart(2, '0')} / {String(videos.length).padStart(2, '0')}
-              </Text>
-
-              <Box
-                as="button"
-                aria-label="Video siguiente"
-                onClick={() => goTo(active + 1)}
-                isDisabled={active === videos.length - 1}
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                color={active === videos.length - 1 ? 'whiteAlpha.300' : 'brand.amber'}
-                pointerEvents={active === videos.length - 1 ? 'none' : 'auto'}
-                transition="color 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1)"
-                _active={{ transform: 'translateX(3px)' }}
-              >
-                <Box as={FiChevronRight} fontSize="22px" />
-              </Box>
-            </Flex>
-          </Box>
+        <Box position="absolute" left="18px" right="18px" bottom={4}>
+          <Text fontWeight="bold" fontSize="22px" textTransform="uppercase" lineHeight={1.05}>{video.title}</Text>
+          <Text mt={1} fontSize="12px" color="brand.boneWarm">{video.league}</Text>
         </Box>
       </Box>
+    </Box>
+  )
+}
 
-      {/* ── Modal fullscreen (embed de Instagram) ── */}
+function VideoModal({ video, onClose }) {
+  const panelRef = useRef(null)
+  useOverlay(true, onClose, panelRef)
+
+  return (
+    <MotionBox
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={video.title}
+      position="fixed"
+      inset={0}
+      zIndex={2000}
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      p={{ base: 4, md: 8 }}
+      bg="rgba(11,8,9,0.95)"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <Flex
+        as="button"
+        type="button"
+        aria-label="Cerrar video"
+        onClick={onClose}
+        position="absolute"
+        top={4}
+        right={4}
+        zIndex={1}
+        boxSize="46px"
+        align="center"
+        justify="center"
+        borderRadius="full"
+        border="1.5px solid"
+        borderColor="brand.amber"
+        color="brand.amber"
+        bg="brand.dark"
+        fontSize="22px"
+        _focusVisible={focusRing}
+      >
+        <FiX />
+      </Flex>
+      <MotionBox
+        // El ancho sale del alto disponible para que el reel 9:16 entre entero
+        w="min(100%, 420px, calc((100vh - 64px) * 0.5625))"
+        overflow="hidden"
+        borderRadius="16px"
+        bg="black"
+        initial={{ scale: 0.95 }}
+        animate={{ scale: 1 }}
+        exit={{ scale: 0.95 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <AspectRatio ratio={9 / 16}>
+          <iframe
+            src={`https://www.instagram.com/reel/${video.instagramId}/embed`}
+            title={video.title}
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </AspectRatio>
+      </MotionBox>
+    </MotionBox>
+  )
+}
+
+export default function VideosSection() {
+  const { videos } = playerData
+  const sectionRef = useRef(null)
+  const [video, setVideo] = useState(null)
+  const close = useCallback(() => setVideo(null), [])
+  useReveal(sectionRef)
+
+  return (
+    <Box as="section" id="videos" ref={sectionRef} bg="brand.dark" px={sectionPx} py={sectionPy} overflow="clip">
+      <Box maxW="1400px" mx="auto">
+        <SectionHeading eyebrow="Highlights por temporada" title="Videos" mb={{ base: 7, lg: '44px' }} />
+        <Grid templateColumns={{ base: '1fr', md: `repeat(${Math.min(videos.length, 3)}, minmax(0, 1fr))` }} gap={{ base: 10, md: 5, lg: 7 }}>
+          {videos.map((v, i) => <SeasonVideo key={v.id} video={v} first={i === 0} onOpen={setVideo} />)}
+        </Grid>
+      </Box>
+
       <AnimatePresence>
-        {openVideo && (
-          <MotionBox
-            position="fixed"
-            inset={0}
-            zIndex={2000}
-            bg="rgba(3,6,10,0.95)"
-            backdropFilter="blur(12px)"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            p={{ base: 4, md: 12 }}
-            onClick={() => setOpenVideo(null)}
-          >
-            <Box
-              as="button"
-              position="absolute"
-              top={{ base: 16, md: 14 }}
-              right={{ base: 4, md: 60 }}
-              zIndex={2100}
-              aria-label="Cerrar video"
-              borderRadius="full"
-              p={1}
-              bg="brand.bgRef"
-              backdropFilter="blur(10px)"
-              color="white"
-              onClick={() => setOpenVideo(null)}
-              transition="color 0.3s ease, transform 0.3s ease"
-              _hover={{ color: 'brand.gray2', transform: 'rotate(90deg)' }}
-            >
-              <Box as={FiX} fontSize="32px" />
-            </Box>
-            <MotionBox
-              w="100%"
-              maxW={{ base: '100%', md: '420px' }}
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              boxShadow="0 40px 120px rgba(0,0,0,0.7)"
-              borderRadius="16px"
-              overflow="hidden"
-              bg="#000"
-              mt={{ base: 0, md: '5%' }}
-            >
-              <AspectRatio ratio={{ base: 9 / 16, md: 9 / 15 }}>
-                <Box
-                  as="iframe"
-                  src={`https://www.instagram.com/reel/${openVideo.instagramId}/embed`}
-                  title={openVideo.fullTitle}
-                  border="none"
-                  scrolling="no"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  w="100%"
-                  h="100%"
-                />
-              </AspectRatio>
-            </MotionBox>
-          </MotionBox>
-        )}
+        {video && <VideoModal key={video.id} video={video} onClose={close} />}
       </AnimatePresence>
     </Box>
   )

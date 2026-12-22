@@ -34,7 +34,7 @@ const inputStyle = {
   fontFamily: 'mono', fontSize: 'sm', color: 'white',
   h: '42px',
   _hover: { borderColor: 'brand.gray' },
-  _focus: { borderColor: 'brand.brown', boxShadow: '0 0 0 1px rgba(30,95,168,0.4)' },
+  _focus: { borderColor: 'brand.amber', boxShadow: '0 0 0 1px rgba(255,106,43,0.4)' },
   _placeholder: { color: 'rgba(122,140,163,0.5)' },
 }
 
@@ -71,7 +71,7 @@ function ShieldUpload({ label, currentUrl, onFileChange }) {
         borderRadius="md"
         cursor="pointer"
         transition="all 0.2s"
-        _hover={{ borderColor: 'brand.brown', bg: 'rgba(30,95,168,0.04)' }}
+        _hover={{ borderColor: 'brand.amber', bg: 'rgba(255,106,43,0.04)' }}
         onClick={() => inputRef.current?.click()}
         minH="56px"
       >
@@ -106,7 +106,7 @@ function MatchForm({ slot, label, data, onSave, uploading }) {
 
   return (
     <Box>
-      <Text fontFamily="mono" fontSize="10px" color="brand.brown"
+      <Text fontFamily="mono" fontSize="10px" color="brand.amber"
             textTransform="uppercase" letterSpacing="widest" mb={4}>
         {label}
       </Text>
@@ -114,7 +114,7 @@ function MatchForm({ slot, label, data, onSave, uploading }) {
       <Grid templateColumns={{ base: '1fr', md: '1fr auto 1fr' }} gap={{ base: 4, md: 3 }} alignItems="start">
         {/* Local */}
         <VStack spacing={3} align="stretch">
-          <Box px={3} py={2} bg="rgba(30,95,168,0.05)" borderRadius="md" border="1px solid" borderColor="brand.brownDark">
+          <Box px={3} py={2} bg="rgba(255,106,43,0.05)" borderRadius="md" border="1px solid" borderColor="brand.brownDark">
             <Text fontFamily="mono" fontSize="9px" color="brand.brownLight"
                   textTransform="uppercase" letterSpacing="widest" mb={2}>
               Local
@@ -138,12 +138,12 @@ function MatchForm({ slot, label, data, onSave, uploading }) {
 
         {/* VS divider */}
         <Flex align="center" justify="center" h="100%" display={{ base: 'none', md: 'flex' }} pt={10}>
-          <Text fontFamily="heading" fontSize="2xl" color="brand.brownDark">VS</Text>
+          <Text fontFamily="heading" fontSize="2xl" color="brand.gray">VS</Text>
         </Flex>
 
         {/* Visitante */}
         <VStack spacing={3} align="stretch">
-          <Box px={3} py={2} bg="rgba(30,95,168,0.05)" borderRadius="md" border="1px solid" borderColor="brand.brownDark">
+          <Box px={3} py={2} bg="rgba(255,106,43,0.05)" borderRadius="md" border="1px solid" borderColor="brand.brownDark">
             <Text fontFamily="mono" fontSize="9px" color="brand.brownLight"
                   textTransform="uppercase" letterSpacing="widest" mb={2}>
               Visitante
@@ -184,12 +184,12 @@ function MatchForm({ slot, label, data, onSave, uploading }) {
 
       <Button
         mt={5} w="full"
-        bg="brand.brown" color="white"
+        bg="brand.amber" color="brand.onAmber"
         fontFamily="mono" fontSize="sm" letterSpacing="widest" textTransform="uppercase"
         borderRadius="md" h="44px"
         leftIcon={<FiSave />}
-        _hover={{ bg: 'brand.brownLight' }}
-        _active={{ bg: 'brand.brownDark' }}
+        _hover={{ bg: 'brand.orange' }}
+        _active={{ bg: 'brand.amberDark' }}
         isLoading={uploading}
         onClick={() => onSave(slot, form, shieldFiles)}
       >
@@ -215,7 +215,7 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
               textTransform="uppercase" letterSpacing="widest" mb={2}>
           {label}
         </Text>
-        <Text fontFamily="mono" fontSize="sm" color="brand.brownDark">
+        <Text fontFamily="mono" fontSize="sm" color="brand.gray">
           Sin datos cargados
         </Text>
       </Box>
@@ -232,20 +232,20 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
       borderRadius="lg"
       overflow="hidden"
       transition="all 0.2s"
-      _hover={{ borderColor: 'brand.brown' }}
+      _hover={{ borderColor: 'brand.amber' }}
     >
       {/* Card header */}
       <Flex
         justify="space-between"
         align="center"
         px={4} py={2}
-        bg="rgba(30,95,168,0.08)"
+        bg="rgba(255,106,43,0.08)"
         borderBottom="1px solid"
         borderColor="brand.brownDark"
       >
         <Badge
           fontFamily="mono" fontSize="9px"
-          bg={slot === 'last' ? 'brand.amberLight' : 'brand.brownLight'}
+          bg={slot === 'last' ? 'brand.amberLight' : 'brand.bgRef'}
           color={slot === 'last' ? 'brand.amber' : 'brand.brownLight'}
           border="1px solid"
           borderColor={slot === 'last' ? 'brand.amber' : 'brand.brownLight'}
@@ -258,7 +258,7 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
             icon={<FiEdit2 size={14} />}
             size="sm" variant="ghost"
             color="brand.gray"
-            _hover={{ color: 'brand.brownLight', bg: 'rgba(30,95,168,0.1)' }}
+            _hover={{ color: 'brand.brownLight', bg: 'rgba(255,106,43,0.1)' }}
             aria-label="Editar"
             onClick={onEdit}
           />
@@ -304,7 +304,7 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
           <Text fontFamily="heading" fontSize={{ base: '3xl', md: '4xl' }} color="white" lineHeight={1}>
             {homeScore}
           </Text>
-          <Text fontFamily="heading" fontSize={{ base: 'lg', md: 'xl' }} color="brand.brownDark" lineHeight={1}>
+          <Text fontFamily="heading" fontSize={{ base: 'lg', md: 'xl' }} color="brand.gray" lineHeight={1}>
             —
           </Text>
           <Text fontFamily="heading" fontSize={{ base: '3xl', md: '4xl' }} color="white" lineHeight={1}>
@@ -334,7 +334,7 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
       {/* Match meta */}
       <Flex
         px={4} py={2}
-        bg="rgba(30,95,168,0.04)"
+        bg="rgba(255,106,43,0.04)"
         borderTop="1px solid"
         borderColor="brand.brownDark"
         justify="space-between"
@@ -349,7 +349,7 @@ function MatchPreviewCard({ slot, data, label, onEdit, onDelete }) {
             </Text>
           )}
           {data.competition && (
-            <Badge fontFamily="mono" fontSize="8px" bg="rgba(30,95,168,0.1)"
+            <Badge fontFamily="mono" fontSize="8px" bg="rgba(255,106,43,0.1)"
                    color="brand.brownLight" px={2} py={0.5} letterSpacing="wider">
               {data.competition}
             </Badge>
@@ -488,7 +488,7 @@ export default function AdminPage() {
   if (loading) {
     return (
       <Box minH="100vh" bg="brand.dark" display="flex" alignItems="center" justifyContent="center">
-        <Spinner color="brand.brown" size="lg" />
+        <Spinner color="brand.amber" size="lg" />
       </Box>
     )
   }
@@ -506,7 +506,7 @@ export default function AdminPage() {
           backdropFilter="blur(10px)"
         >
           <VStack spacing={1} mb={6}>
-            <Text fontFamily="heading" fontSize="3xl" color="white">{playerData.name} <Text as="span" color="brand.brown">{playerData.fullName}</Text> _</Text>
+            <Text fontFamily="heading" fontSize="3xl" color="white">{playerData.name} <Text as="span" color="brand.amber">{playerData.fullName}</Text> _</Text>
             <Text fontFamily="mono" fontSize="10px" color="brand.gray"
                   letterSpacing="widest" textTransform="uppercase">
               Panel de administración
@@ -525,11 +525,11 @@ export default function AdminPage() {
                      onKeyDown={(e) => e.key === 'Enter' && handleLogin()} />
             </FormControl>
             <Button
-              w="full" bg="brand.brown" color="white" h="44px"
+              w="full" bg="brand.amber" color="brand.onAmber" h="44px"
               fontFamily="mono" fontSize="sm" letterSpacing="widest" textTransform="uppercase"
               borderRadius="md"
-              _hover={{ bg: 'brand.brownLight' }}
-              _active={{ bg: 'brand.brownDark' }}
+              _hover={{ bg: 'brand.orange' }}
+              _active={{ bg: 'brand.amberDark' }}
               isLoading={authLoading}
               onClick={handleLogin}
             >
@@ -552,8 +552,8 @@ export default function AdminPage() {
             </Text>
             <HStack spacing={2} mt={2}>
               <Badge
-                fontFamily="mono" fontSize="9px" bg="rgba(30,95,168,0.15)"
-                color="brand.brownLight" border="1px solid rgba(30,95,168,0.3)"
+                fontFamily="mono" fontSize="9px" bg="rgba(255,106,43,0.15)"
+                color="brand.brownLight" border="1px solid rgba(255,106,43,0.3)"
                 px={2} py={0.5} letterSpacing="widest"
               >
                 Partidos
@@ -570,7 +570,7 @@ export default function AdminPage() {
             fontFamily="mono" fontSize="xs"
             letterSpacing="widest" textTransform="uppercase"
             leftIcon={<FiLogOut />}
-            _hover={{ color: 'white', bg: 'rgba(30,95,168,0.1)' }}
+            _hover={{ color: 'white', bg: 'rgba(255,106,43,0.1)' }}
             onClick={handleLogout}
           >
             <Text display={{ base: 'none', sm: 'block' }}>Salir</Text>
@@ -598,7 +598,7 @@ export default function AdminPage() {
                 fontFamily="mono" fontSize="11px" letterSpacing="widest"
                 textTransform="uppercase" color="brand.gray"
                 borderRadius="md" px={4} py={2}
-                _selected={{ color: 'white', bg: 'brand.brown' }}
+                _selected={{ color: 'brand.onAmber', bg: 'brand.amber' }}
                 _hover={{ color: 'white' }}
               >
                 Último Resultado
@@ -607,7 +607,7 @@ export default function AdminPage() {
                 fontFamily="mono" fontSize="11px" letterSpacing="widest"
                 textTransform="uppercase" color="brand.gray"
                 borderRadius="md" px={4} py={2}
-                _selected={{ color: 'white', bg: 'brand.brown' }}
+                _selected={{ color: 'brand.onAmber', bg: 'brand.amber' }}
                 _hover={{ color: 'white' }}
               >
                 Próximo Partido

@@ -73,10 +73,36 @@ const brandNeon = {
   bgRef:      '#b4f32a14', // bg de hover en cajas (guiño verde neón)
 }
 
+// ─── PALETA GRANATE — negro cálido, naranja y rojo (Deportes La Serena)
+const brandGranate = {
+  brown:      '#161012', // superficie de tarjetas
+  brownDark:  '#3A2320', // bordes y rellenos oscuros
+  brownLight: '#FF9A6E', // naranja claro (texto de apoyo)
+  amber:      '#FF6A2B', // naranja: acento principal (títulos/bordes)
+  amber2:     '#ff6a2b8e',
+  amberDark:  '#B8420F', // naranja quemado
+  amberLight: '#ff6a2b33', // naranja translúcido (líneas)
+  dorado:     '#E5344B', // rojo: segundo acento (rótulos)
+  orange:     '#FF8A57', // hover de botones
+  orangeDark: '#B8420F',
+  orangeLight:'#FFC9AE',
+  dark:       '#0B0809', // fondo
+  dark3:      '#0B0809',
+  dark2:      '#5B4A46', // divisores neutros cálidos
+  gray:       '#A89A97', // texto secundario
+  gray2:      '#D6C9C5', // texto secundario claro
+  bone:       '#F5EFEC', // texto principal
+  boneWarm:   '#FFC9AE', // detalles
+  rec:        '#E5344B',
+  bgRef:      '#ff6a2b1f', // relleno suave / hover en cajas
+  onAmber:    '#0B0809', // texto sobre el naranja
+}
+
 // Elegí la paleta de la landing:
-const PALETTE = 'light'
+const PALETTE = 'granate'
 
 const brand =
+  PALETTE === 'granate' ? brandGranate :
   PALETTE === 'light' ? brandLight :
   PALETTE === 'neon'  ? brandNeon  :
   brandDark

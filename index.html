@@ -3,76 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="theme-color" content="#0B0809" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- SEO básico -->
-     <link rel="icon" href="/favicon.svg " />
-    <title>Andres Zanini | Jugador Profesional </title>
-    <meta name="description" content="Sitio oficial de Andres Zanini, Jugador Profesional de Deportes La Serena. Estadísticas, highlights, galería y contacto profesional." />
-    <meta name="keywords" content="Andres Zanini, jugador profesional, fútbol, goles, highlights" />
-    <meta name="author" content="Andres Zanini" />
+    <title>Andrés Zanini | Defensor central de Deportes La Serena</title>
+    <meta name="description" content="Sitio oficial de Andrés Zanini, defensor central argentino de Deportes La Serena. Estadísticas, trayectoria, videos, galería, prensa y contacto." />
+    <meta name="author" content="Andrés Zanini" />
     <link rel="canonical" href="https://andres-zanini.netlify.app/" />
-    
+
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Andres Zanini — Jugador Profesional" />
-    <meta property="og:description" content="Estadísticas, highlights y galería del jugador profesional Andres Zanini de Deportes La Serena." />
+    <meta property="profile:first_name" content="Andrés" />
+    <meta property="profile:last_name" content="Zanini" />
+    <meta property="og:title" content="Andrés Zanini | Defensor central" />
+    <meta property="og:description" content="Estadísticas, trayectoria, videos y contacto del defensor central de Deportes La Serena." />
     <meta property="og:url" content="https://andres-zanini.netlify.app/" />
-    <meta property="og:image" content="https://andres-zanini.netlify.app/og-image.webp" />
+    <meta property="og:image" content="https://andres-zanini.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Andrés Zanini le pega a la pelota, con el 2 gigante de fondo" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Andres Zanini — Sitio Oficial" />
+    <meta property="og:site_name" content="Andrés Zanini" />
 
-    <!-- Twitter Card -->
+    <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Andres Zanini — Jugador Profesional" />
-    <meta name="twitter:description" content="Sitio oficial de Andres Zanini, Jugador Profesional de Deportes La Serena. Estadísticas, highlights y contacto." />
-    <meta name="twitter:image" content="https://andres-zanini.netlify.app/og-image.webp" />
+    <meta name="twitter:title" content="Andrés Zanini | Defensor central" />
+    <meta name="twitter:description" content="Estadísticas, trayectoria, videos y contacto del defensor central de Deportes La Serena." />
+    <meta name="twitter:image" content="https://andres-zanini.netlify.app/og-image.jpg" />
 
-    <!-- Schema.org JSON-LD -->
+    <!-- Datos estructurados -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Andres Zanini",
-      "alternateName": "Andres Zanini",
-      "jobTitle": "Jugador Profesional",
-      "description": "Jugador profesional que actualmente juega en Deportes La Serena, Liga [Liga]." ,
-      "nationality": {
-        "@type": "Country",
-        "name": "Argentina"
-      },
-      "birthDate": "1997-01-18",
-      "birthPlace": {
-        "@type": "Place",
-        "name": "Buenos Aires, Argentina"
-      },
-      "height": "1.88 m",
-      "weight": "80 kg",
-      "affiliation": {
-        "@type": "SportsTeam",
-        "name": "Deportes La Serena",
-        "sport": "Fútbol"
-      },
-      "url": "https://andres-zanini.netlify.app/",
-      "sameAs": [
-        "https://www.instagram.com/andres.zanini/",
-        "https://www.transfermarkt.com.ar/andres-zanini/profil/spieler/000000",
-        "https://www.facebook.com/andres.zanini",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://andres-zanini.netlify.app/#website",
+          "url": "https://andres-zanini.netlify.app/",
+          "name": "Andrés Zanini",
+          "inLanguage": "es"
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://andres-zanini.netlify.app/#profile",
+          "url": "https://andres-zanini.netlify.app/",
+          "name": "Andrés Zanini | Defensor central de Deportes La Serena",
+          "inLanguage": "es",
+          "isPartOf": { "@id": "https://andres-zanini.netlify.app/#website" },
+          "mainEntity": { "@id": "https://andres-zanini.netlify.app/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://andres-zanini.netlify.app/#person",
+          "name": "Andrés Zanini",
+          "jobTitle": "Futbolista profesional",
+          "description": "Defensor central argentino, jugador de Deportes La Serena.",
+          "image": "https://andres-zanini.netlify.app/og-image.jpg",
+          "url": "https://andres-zanini.netlify.app/",
+          "nationality": { "@type": "Country", "name": "Argentina" },
+          "birthDate": "1997-01-18",
+          "birthPlace": { "@type": "Place", "name": "Buenos Aires, Argentina" },
+          "height": "1.88 m",
+          "weight": "80 kg",
+          "memberOf": { "@type": "SportsTeam", "name": "Deportes La Serena", "sport": "Fútbol" },
+          "sameAs": [
+            "https://www.instagram.com/andrees_zani/",
+            "https://www.transfermarkt.com.ar/andres-zanini/profil/spieler/504397"
+          ]
+        }
       ]
     }
     </script>
-
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shadows+Into+Light&family=Space+Grotesk:wght@300..700&family=Syne:wght@800&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Andrés Zanini</h1>
+      <p>Defensor central argentino, jugador de Deportes La Serena. Para ver el sitio completo activá JavaScript.</p>
+      <p><a href="https://www.instagram.com/andrees_zani/">Instagram</a> · <a href="https://www.transfermarkt.com.ar/andres-zanini/profil/spieler/504397">Transfermarkt</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
