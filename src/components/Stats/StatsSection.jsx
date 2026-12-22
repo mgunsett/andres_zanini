@@ -6,7 +6,7 @@ import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
 import useSeasonStats from '../../hooks/useSeasonStats'
 import { seasonTiles, seasonTitle } from '../../lib/seasonTiles'
-import { sectionPx, sectionPy } from '../../lib/ui'
+import { contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -65,18 +65,18 @@ function Radar({ stats }) {
 
 function SeasonNumber({ stat, align }) {
   return (
-    <Box data-reveal pb={5} borderBottom="1px solid" borderColor="brand.amberLight" textAlign={align} sx={{ '&:last-of-type': { border: 0, pb: 0 } }}>
+    <Box data-reveal pb={{ base: 5, lg: u(18) }} borderBottom="1px solid" borderColor="brand.amberLight" textAlign={align} sx={{ '&:last-of-type': { border: 0, pb: 0 } }}>
       <Text
         fontFamily="heading"
         fontWeight="bold"
-        fontSize={{ base: '40px', lg: 'clamp(48px, 5vw, 78px)' }}
+        fontSize={{ base: '40px', lg: u(76) }}
         lineHeight={0.95}
         color={stat.highlight ? 'brand.dorado' : 'brand.bone'}
         sx={{ fontVariantNumeric: 'tabular-nums' }}
       >
         {stat.value}
       </Text>
-      <Text mt={1} fontSize="11px" letterSpacing={{ base: '0.16em', lg: '0.24em' }} color="brand.gray" textTransform="uppercase">
+      <Text mt={1} fontSize={{ base: '11px', lg: fs(12) }} letterSpacing={{ base: '0.16em', lg: '0.24em' }} color="brand.gray" textTransform="uppercase">
         {stat.label}
       </Text>
     </Box>
@@ -119,12 +119,12 @@ export default function StatsSection() {
   }, [])
 
   return (
-    <Box as="section" id="estadisticas" ref={sectionRef} bg="brand.dark" px={sectionPx} py={sectionPy} overflow="clip">
-      <Box maxW="1400px" mx="auto">
-        <SectionHeading eyebrow={seasonTitle(season, playerData.seasonLabel)} title="Estadísticas" mb={{ base: 7, lg: '44px' }} />
+    <Box {...sectionProps} id="estadisticas" ref={sectionRef} px={sectionPx} sx={screenSx}>
+      <Box maxW={contentW} mx="auto">
+        <SectionHeading eyebrow={seasonTitle(season, playerData.seasonLabel)} title="Estadísticas" mb={{ base: 7, lg: u(36) }} />
 
-        <Grid templateColumns={{ base: '1fr 1fr', lg: '1fr minmax(320px, 520px) 1fr' }} gap={{ base: 5, lg: 10 }} alignItems="center">
-          <Grid gap={{ base: 5, lg: 6 }} alignSelf={{ base: 'start', lg: 'center' }}>
+        <Grid templateColumns={{ base: '1fr 1fr', lg: `1fr ${u(620)} 1fr` }} gap={{ base: 5, lg: u(36) }} alignItems="center">
+          <Grid gap={{ base: 5, lg: u(22) }} alignSelf={{ base: 'start', lg: 'center' }}>
             {numbers.slice(0, half).map((s) => <SeasonNumber key={s.label} stat={s} />)}
           </Grid>
 
@@ -144,12 +144,12 @@ export default function StatsSection() {
           >
             <Radar stats={stats} />
             <Box position="absolute" left="50%" top="50%" transform="translate(-50%,-50%)" textAlign="center" pointerEvents="none" color="brand.onAmber">
-              <Text fontFamily="heading" fontWeight="bold" fontSize={{ base: '48px', lg: '64px' }} lineHeight={0.9}>{average}</Text>
-              <Text fontSize="10px" fontWeight="bold" letterSpacing="0.24em">MEDIA</Text>
+              <Text fontFamily="heading" fontWeight="bold" fontSize={{ base: '48px', lg: u(76) }} lineHeight={0.9}>{average}</Text>
+              <Text fontSize={{ base: '10px', lg: fs(11, 8) }} fontWeight="bold" letterSpacing="0.24em">MEDIA</Text>
             </Box>
           </Box>
 
-          <Grid gap={{ base: 5, lg: 6 }} alignSelf={{ base: 'start', lg: 'center' }}>
+          <Grid gap={{ base: 5, lg: u(22) }} alignSelf={{ base: 'start', lg: 'center' }}>
             {numbers.slice(half).map((s) => <SeasonNumber key={s.label} stat={s} align={{ base: 'left', lg: 'right' }} />)}
           </Grid>
         </Grid>
@@ -158,7 +158,7 @@ export default function StatsSection() {
         <Grid
           as="dl"
           data-reveal
-          mt={{ base: 9, lg: 14 }}
+          mt={{ base: 9, lg: u(40) }}
           templateColumns={{ base: 'repeat(2, 1fr)', lg: 'repeat(6, auto)' }}
           borderTop="2px solid"
           borderColor="brand.amber"
@@ -167,16 +167,17 @@ export default function StatsSection() {
           {profile.map((p, i) => (
             <Box
               key={p.label}
-              px={{ base: 4, lg: 5 }}
-              py={{ base: '14px', lg: 5 }}
+              px={{ base: 4, lg: u(20) }}
+              py={{ base: '14px', lg: u(18) }}
               borderLeft={{ base: i % 2 ? '1px solid' : 'none', lg: i ? '1px solid' : 'none' }}
               borderTop={{ base: i > 1 ? '1px solid' : 'none', lg: 'none' }}
+              // por breakpoint: si no, el borde de lg pisa el color
               borderColor={{ base: 'brand.amberLight', lg: 'brand.amberLight' }}
             >
-              <Text as="dt" fontSize="10px" fontWeight="bold" letterSpacing="0.24em" textTransform="uppercase" color="brand.gray">
+              <Text as="dt" fontSize={{ base: '10px', lg: fs(11) }} fontWeight="bold" letterSpacing="0.24em" textTransform="uppercase" color="brand.gray">
                 {p.label}
               </Text>
-              <Text as="dd" mt={2} fontWeight="bold" fontSize={{ base: '18px', lg: '22px' }} lineHeight={1.2} color={i === 0 ? 'brand.amber' : 'brand.bone'}>
+              <Text as="dd" mt={{ base: 2, lg: u(8) }} fontWeight="bold" fontSize={{ base: '18px', lg: fs(22, 14) }} lineHeight={1.2} color={i === 0 ? 'brand.amber' : 'brand.bone'}>
                 {p.value}
               </Text>
             </Box>

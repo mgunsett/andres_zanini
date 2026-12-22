@@ -3,7 +3,7 @@ import { Box, Flex, IconButton, Image, Text } from '@chakra-ui/react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, sectionPx, sectionPy } from '../../lib/ui'
+import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Clubes "Fichas en riel" ─────────────────────────────────────────
@@ -24,7 +24,7 @@ function ClubCard({ club, stage, current }) {
       direction="column"
       position="relative"
       overflow="hidden"
-      flex={{ base: '0 0 72vw', sm: '0 0 280px', lg: '0 0 clamp(230px, 19vw, 280px)' }}
+      flex={{ base: '0 0 72vw', sm: '0 0 280px', lg: `0 0 ${u(300)}` }}
       border="1px solid"
       borderColor={current ? 'brand.bone' : 'brand.amberLight'}
       borderRadius="6px"
@@ -42,10 +42,10 @@ function ClubCard({ club, stage, current }) {
         justify="space-between"
         align="center"
         px="16px"
-        py="13px"
+        py={{ base: '13px', lg: u(15) }}
         borderBottom="1px solid"
         borderColor="brand.amberLight"
-        fontSize="11px"
+        fontSize={{ base: '11px', lg: fs(12) }}
         fontWeight="bold"
         letterSpacing="0.14em"
         textTransform="uppercase"
@@ -56,7 +56,7 @@ function ClubCard({ club, stage, current }) {
         <Text as="span" ml={2} opacity={0.8}>{String(stage).padStart(2, '0')}</Text>
       </Flex>
 
-      <Flex position="relative" flex={1} minH="230px" direction="column" align="center" textAlign="center" pt="22px" px="16px" pb="26px">
+      <Flex position="relative" flex={1} minH={{ base: '230px', lg: u(330) }} direction="column" align="center" textAlign="center" pt={{ base: '22px', lg: u(36) }} px="16px" pb={{ base: '26px', lg: u(30) }}>
         <Image
           src={club.logo}
           alt=""
@@ -65,8 +65,8 @@ function ClubCard({ club, stage, current }) {
           position="absolute"
           left="50%"
           bottom="-40px"
-          boxSize="220px"
-          ml="-110px"
+          boxSize={{ base: '220px', lg: u(290) }}
+          ml={{ base: '-110px', lg: u(-145) }}
           objectFit="contain"
           opacity={current ? 0.12 : 0.07}
           pointerEvents="none"
@@ -75,7 +75,7 @@ function ClubCard({ club, stage, current }) {
         <Flex
           data-ring
           position="relative"
-          boxSize="84px"
+          boxSize={{ base: '84px', lg: u(116) }}
           borderRadius="full"
           border="1.5px solid"
           borderColor="brand.bone"
@@ -85,22 +85,22 @@ function ClubCard({ club, stage, current }) {
           boxShadow={current ? '0 0 0 6px var(--chakra-colors-brand-bgRef), 0 0 30px 4px var(--chakra-colors-brand-amberLight)' : 'none'}
           transition={`transform .35s ${EASE}`}
         >
-          <Image src={club.logo} alt={`Escudo de ${club.name}`} loading="lazy" boxSize="52px" objectFit="contain" />
+          <Image src={club.logo} alt={`Escudo de ${club.name}`} loading="lazy" boxSize={{ base: '52px', lg: u(72) }} objectFit="contain" />
         </Flex>
-        <Text as="h3" position="relative" mt="20px" fontSize="17px" fontWeight="bold" letterSpacing="0.06em" textTransform="uppercase" lineHeight={1.15}>
+        <Text as="h3" position="relative" mt={{ base: '20px', lg: u(28) }} fontSize={{ base: '17px', lg: fs(20, 13) }} fontWeight="bold" letterSpacing="0.06em" textTransform="uppercase" lineHeight={1.15}>
           {club.name}
         </Text>
-        <Text position="relative" mt="6px" fontSize="11px" fontWeight="bold" letterSpacing="0.2em" textTransform="uppercase" color="brand.dorado">
+        <Text position="relative" mt={{ base: '6px', lg: u(8) }} fontSize={{ base: '11px', lg: fs(12) }} fontWeight="bold" letterSpacing="0.2em" textTransform="uppercase" color="brand.dorado">
           {club.country}
         </Text>
         {notes.map((note) => (
           <Flex
             key={note}
             position="relative"
-            mt="16px"
+            mt={{ base: '16px', lg: u(20) }}
             gap="8px"
             maxW="24ch"
-            fontSize="12px"
+            fontSize={{ base: '12px', lg: fs(14, 11) }}
             fontWeight="medium"
             lineHeight={1.4}
             _before={{
@@ -170,9 +170,9 @@ export default function ClubsSection() {
   }
 
   return (
-    <Box as="section" id="clubes" ref={sectionRef} bg="brand.dark" px={sectionPx} pt={{ base: 4, lg: 6 }} pb={sectionPy} overflow="clip">
-      <Box maxW="1400px" mx="auto">
-        <Flex align="flex-end" justify="space-between" gap={5} mb={{ base: '26px', lg: '40px' }}>
+    <Box {...sectionProps} id="clubes" ref={sectionRef} px={sectionPx} pt={{ base: 4, lg: sectionProps.pt.lg }} sx={screenSx}>
+      <Box maxW={contentW} mx="auto">
+        <Flex align="flex-end" justify="space-between" gap={5} mb={{ base: '26px', lg: u(36) }}>
           <SectionHeading eyebrow="Trayectoria" title="Clubes" />
           <Flex gap="10px">
             <IconButton {...arrow} aria-label="Clubes anteriores" isDisabled={rail.start} onClick={() => step(-1)} icon={<FiChevronLeft size={20} />} />
@@ -196,7 +196,7 @@ export default function ClubsSection() {
           {clubs.map((club, i) => <ClubCard key={club.name} club={club} stage={clubs.length - i} current={i === 0} />)}
         </Flex>
 
-        <Box aria-hidden="true" mt="22px" h="2px" bg="brand.amberLight" overflow="hidden">
+        <Box aria-hidden="true" mt={{ base: '22px', lg: u(28) }} h="2px" bg="brand.amberLight" overflow="hidden">
           <Box h="100%" bg="brand.amber" transformOrigin="left" transition={`transform .3s ${EASE}`} style={{ transform: `scaleX(${rail.progress})` }} />
         </Box>
       </Box>

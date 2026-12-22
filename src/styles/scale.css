@@ -1,0 +1,12 @@
+/* 1px del diseño de 1440×900, según el tamaño de la ventana (ver src/lib/ui.js).
+   En mobile y tablet vale 1px y las medidas son las fijas de cada componente. */
+:root {
+  --k: 1px;
+}
+
+@media (min-width: 62em) {
+  :root {
+    --k: clamp(0.6px, min(100vw / 1440, 100vh / 900), 2.4px);
+    --k: clamp(0.6px, min(100vw / 1440, 100svh / 900), 2.4px);
+  }
+}

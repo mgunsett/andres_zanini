@@ -2,7 +2,7 @@ import { Box, Image, Text } from '@chakra-ui/react'
 import { keyframes } from '@emotion/react'
 import { playerData } from '../../data/playerData'
 import useSeasonStats from '../../hooks/useSeasonStats'
-import { EASE } from '../../lib/ui'
+import { EASE, fs, u } from '../../lib/ui'
 
 // ─── Hero "Dorsal gigante" ───────────────────────────────────────────
 // El dorsal en contorno ocupa toda la pantalla y el jugador sale por delante.
@@ -63,19 +63,21 @@ const heroSx = {
   '.row img': { width: '18px', height: '18px', objectFit: 'contain' },
   '.row.dorsal, .cue': { display: 'none' },
 
-  '@media (min-width: 62em)': {
+  '@media (min-width: 62em) and (orientation: landscape)': {
+    minHeight: '460px',
     '.num': { left: '52%', top: '50%', fontSize: 'min(118vh, 92vw)' },
-    '.player': { left: '53%', bottom: 0, width: 'auto', height: '92%' },
+    '.player': { left: '53%', bottom: 0, width: 'auto', height: 'min(92%, 62vw)' },
     '.shade': { height: '38%' },
-    '.name': { left: '60px', right: 'auto', bottom: '9%' },
-    '.n2': { fontSize: 'clamp(64px, 8.6vw, 150px)' },
+    '.name': { left: u(60), right: 'auto', bottom: '9%' },
+    '.n1': { fontSize: u(46) },
+    '.n2': { fontSize: u(124) },
     '.ficha': {
-      left: 'auto', right: '60px', top: '50%', bottom: 'auto', transform: 'translateY(-50%)',
-      width: '230px', gridTemplateColumns: '1fr', gap: '22px',
+      left: 'auto', right: u(60), top: '50%', bottom: 'auto', transform: 'translateY(-50%)',
+      width: `max(180px, ${u(230)})`, gridTemplateColumns: '1fr', gap: u(22),
     },
     '.row small': { letterSpacing: '.25em' },
-    '.row strong': { fontSize: '20px', gap: '10px' },
-    '.row img': { width: '26px', height: '26px' },
+    '.row strong': { fontSize: fs(20, 14), gap: '10px' },
+    '.row img': { width: u(26), height: u(26) },
     '.row.dorsal': { display: 'block' },
     '.cue': { display: 'block' },
   },
@@ -134,7 +136,7 @@ export default function Hero() {
       <div className="ficha">
         <Box className="row dorsal" sx={riseIn(0.7)}>
           <small>Dorsal</small>
-          <Text as="span" fontSize="40px" fontWeight="bold" lineHeight={1.1} color="brand.amber">#{playerData.number}</Text>
+          <Text as="span" fontSize={u(40)} fontWeight="bold" lineHeight={1.1} color="brand.amber">#{playerData.number}</Text>
         </Box>
         <Box className="row" sx={riseIn(0.8)}>
           <small>Club</small>

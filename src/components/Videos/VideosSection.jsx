@@ -6,7 +6,7 @@ import { FiX } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useOverlay from '../../hooks/useOverlay'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, sectionPx, sectionPy } from '../../lib/ui'
+import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Videos "Temporadas" ─────────────────────────────────────────────
@@ -18,12 +18,12 @@ const MotionBox = motion(Box)
 function SeasonVideo({ video, first, onOpen }) {
   return (
     <Box data-reveal>
-      <Flex align="flex-end" justify="space-between" pb={3} mb={{ base: 4, md: '18px' }} borderBottom="1px solid" borderColor="brand.amberLight">
+      <Flex align="flex-end" justify="space-between" pb={{ base: 3, lg: u(12) }} mb={{ base: 4, md: '18px', lg: u(18) }} borderBottom="1px solid" borderColor="brand.amberLight">
         <Text
           aria-hidden="true"
           fontFamily="heading"
           fontWeight="bold"
-          fontSize={{ base: '96px', md: 'clamp(70px, 10vw, 150px)' }}
+          fontSize={{ base: '96px', md: '10vw', lg: u(130) }}
           lineHeight={0.85}
           color={first ? 'brand.amber' : 'transparent'}
           sx={first ? undefined : { WebkitTextStroke: '1.5px var(--chakra-colors-brand-amber)' }}
@@ -31,8 +31,8 @@ function SeasonVideo({ video, first, onOpen }) {
           '{video.year}
         </Text>
         <Box textAlign="right">
-          <Image src={video.clubLogo} alt="" boxSize="40px" objectFit="contain" ml="auto" loading="lazy" />
-          <Text mt={2} ml="auto" maxW={{ base: 'none', md: '13ch', xl: 'none' }} fontSize="11px" letterSpacing="0.16em" color="brand.gray" textTransform="uppercase">{video.club}</Text>
+          <Image src={video.clubLogo} alt="" boxSize={{ base: '40px', lg: u(46) }} objectFit="contain" ml="auto" loading="lazy" />
+          <Text mt={{ base: 2, lg: u(8) }} ml="auto" maxW={{ base: 'none', md: '13ch', xl: 'none' }} fontSize="11px" letterSpacing="0.16em" color="brand.gray" textTransform="uppercase">{video.club}</Text>
         </Box>
       </Flex>
 
@@ -50,21 +50,22 @@ function SeasonVideo({ video, first, onOpen }) {
         textAlign="left"
         _focusVisible={focusRing}
         sx={{
-          aspectRatio: { base: '4 / 4.4', md: '4 / 5' },
+          aspectRatio: { base: '4 / 4.4', md: '4 / 5', lg: 'auto' },
+          height: { lg: u(440) },
           ...fine({
             '&:hover .cover': { transform: 'scale(1.05)' },
             '&:hover .play': { transform: 'scale(1.1)' },
           }),
         }}
       >
-        <Image className="cover" src={video.cover} alt="" loading="lazy" w="100%" h="100%" objectFit="cover" transition={`transform .6s ${EASE}`} />
+        <Image className="cover" src={video.cover} alt="" loading="lazy" w="100%" h="100%" objectFit="cover" objectPosition="50% 20%" transition={`transform .6s ${EASE}`} />
         <Box position="absolute" inset={0} bg="linear-gradient(transparent 50%, rgba(11,8,9,0.94))" />
         <Flex
           className="play"
           position="absolute"
           top={4}
           right={4}
-          boxSize="54px"
+          boxSize={{ base: '54px', lg: fs(56, 40) }}
           borderRadius="full"
           align="center"
           justify="center"
@@ -76,8 +77,8 @@ function SeasonVideo({ video, first, onOpen }) {
           <Box as={FaPlay} fontSize="16px" ml="3px" />
         </Flex>
         <Box position="absolute" left="18px" right="18px" bottom={4}>
-          <Text fontWeight="bold" fontSize="22px" textTransform="uppercase" lineHeight={1.05}>{video.title}</Text>
-          <Text mt={1} fontSize="12px" color="brand.boneWarm">{video.league}</Text>
+          <Text fontWeight="bold" fontSize={{ base: '22px', lg: fs(23, 16) }} textTransform="uppercase" lineHeight={1.05}>{video.title}</Text>
+          <Text mt={1} fontSize={{ base: '12px', lg: fs(13, 11) }} color="brand.boneWarm">{video.league}</Text>
         </Box>
       </Box>
     </Box>
@@ -162,10 +163,10 @@ export default function VideosSection() {
   useReveal(sectionRef)
 
   return (
-    <Box as="section" id="videos" ref={sectionRef} bg="brand.dark" px={sectionPx} py={sectionPy} overflow="clip">
-      <Box maxW="1400px" mx="auto">
-        <SectionHeading eyebrow="Highlights por temporada" title="Videos" mb={{ base: 7, lg: '44px' }} />
-        <Grid templateColumns={{ base: '1fr', md: `repeat(${Math.min(videos.length, 3)}, minmax(0, 1fr))` }} gap={{ base: 10, md: 5, lg: 7 }}>
+    <Box {...sectionProps} id="videos" ref={sectionRef} px={sectionPx} sx={screenSx}>
+      <Box maxW={contentW} mx="auto">
+        <SectionHeading eyebrow="Highlights por temporada" title="Videos" mb={{ base: 7, lg: u(36) }} />
+        <Grid templateColumns={{ base: '1fr', md: `repeat(${Math.min(videos.length, 3)}, minmax(0, 1fr))` }} gap={{ base: 10, md: 5, lg: u(28) }}>
           {videos.map((v, i) => <SeasonVideo key={v.id} video={v} first={i === 0} onOpen={setVideo} />)}
         </Grid>
       </Box>

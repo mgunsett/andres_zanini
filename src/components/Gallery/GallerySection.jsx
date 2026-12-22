@@ -5,7 +5,7 @@ import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useOverlay from '../../hooks/useOverlay'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, sectionPx, sectionPy } from '../../lib/ui'
+import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Galería "Carriles" ──────────────────────────────────────────────
@@ -28,7 +28,7 @@ const lanesSx = {
   '.lane:focus-within .track': { animationPlayState: 'paused' },
   '.photo': {
     flexShrink: 0,
-    height: { base: '46vw', md: 'clamp(180px, 22vw, 300px)' },
+    height: { base: '46vw', md: '22vw', lg: u(268) },
     overflow: 'hidden',
     background: '#000',
     cursor: 'zoom-in',
@@ -169,15 +169,15 @@ export default function GallerySection() {
   const move = useCallback((dir) => setIndex((i) => (i + dir + photos.length) % photos.length), [photos.length])
 
   return (
-    <Box as="section" id="galeria" ref={sectionRef} bg="brand.dark" py={sectionPy} overflow="clip" sx={lanesSx}>
-      <Box px={sectionPx} mb={{ base: 7, lg: '44px' }}>
-        <SectionHeading eyebrow="Fotos" title="Galería" maxW="1400px" mx="auto" />
+    <Box {...sectionProps} id="galeria" ref={sectionRef} sx={{ ...screenSx, ...lanesSx }}>
+      <Box px={sectionPx} mb={{ base: 7, lg: u(36) }}>
+        <SectionHeading eyebrow="Fotos" title="Galería" maxW={contentW} mx="auto" />
       </Box>
 
       <Lane photos={photos.slice(0, half)} duration={70} onOpen={open} />
       <Lane photos={photos.slice(half)} duration={80} reverse onOpen={open} />
 
-      <Flex gap={6} justify="center" wrap="wrap" mt={6} px={5} fontSize="11px" letterSpacing="0.2em" textTransform="uppercase" color="brand.gray">
+      <Flex gap={6} justify="center" wrap="wrap" mt={{ base: 6, lg: u(22) }} px={5} fontSize={{ base: '11px', lg: fs(12) }} letterSpacing="0.2em" textTransform="uppercase" color="brand.gray">
         {clubs.map((club) => (
           <span key={club}>
             <Text as="b" color="brand.amber">{photos.filter((p) => p.club === club).length}</Text> {club}
