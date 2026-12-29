@@ -4,11 +4,13 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { playerData } from '../../data/playerData'
 import useActiveSection from '../../hooks/useActiveSection'
 import useOverlay from '../../hooks/useOverlay'
+import useScrolled from '../../hooks/useScrolled'
 import { EASE, EASE_ARRAY, focusRing, goTo, groupFine, LANDSCAPE } from '../../lib/ui'
 
 // ─── Navbar "Índice a pantalla completa" ─────────────────────────────
-// Barra mínima (iniciales + dorsal, Contacto y MENÚ) con mix-blend
-// difference, así se lee sobre cualquier fondo. El menú abre a pantalla
+// Barra mínima (iniciales + dorsal, Contacto y MENÚ). Arriba de todo y con el
+// menú abierto usa mix-blend difference, así se lee sobre cualquier fondo; al
+// hacer scroll aparece detrás una capa oscura con blur. El menú abre a pantalla
 // completa: links gigantes numerados con la sección activa en contorno,
 // contactos abajo y el retrato a la derecha (arriba en mobile).
 
@@ -46,6 +48,7 @@ const bar = {
 export default function NavbarIndex() {
   const [open, setOpen] = useState(false)
   const active = useActiveSection(hrefs)
+  const scrolled = useScrolled()
   const reduce = useReducedMotion()
   const btnRef = useRef(null)
   const panelRef = useRef(null)
@@ -63,6 +66,22 @@ export default function NavbarIndex() {
 
   return (
     <>
+      {/* Va aparte del header: con mix-blend en el mismo elemento el blur no se vería */}
+      <Box
+        aria-hidden="true"
+        position="fixed"
+        inset="0 0 auto 0"
+        zIndex={998}
+        h={{ base: '64px', lg: '68px' }}
+        pointerEvents="none"
+        bg="rgba(11, 8, 9, 0.55)"
+        borderBottom="1px solid"
+        borderColor="brand.amberLight"
+        opacity={scrolled ? 1 : 0}
+        transition={`opacity .35s ${EASE}`}
+        sx={{ backdropFilter: 'blur(14px) saturate(1.2)', WebkitBackdropFilter: 'blur(14px) saturate(1.2)' }}
+      />
+
       <Flex
         as="header"
         position="fixed"
@@ -71,10 +90,10 @@ export default function NavbarIndex() {
         align="center"
         justify="space-between"
         px={{ base: 5, lg: 12 }}
-        py={{ base: '10px', lg: '16px' }}
+        py={{ base: '10px', lg: '12px' }}
         color="white"
         pointerEvents="none"
-        sx={{ mixBlendMode: 'difference', '& > *': { pointerEvents: 'auto' } }}
+        sx={{ mixBlendMode: scrolled && !open ? 'normal' : 'difference', '& > *': { pointerEvents: 'auto' } }}
       >
         <Link
           href="#hero"
