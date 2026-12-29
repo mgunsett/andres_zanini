@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0809" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Foto del hero: es lo más grande de la primera pantalla -->
+    <link rel="preload" href="/assets/polaco1.webp" as="image" type="image/webp" fetchpriority="high" />
 
     <!-- Los dos pesos de Technor que se ven en la primera pantalla -->
     <link rel="preload" href="/assets/fonts/Technor-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -14,7 +20,8 @@
     <title>Andrés Zanini | Defensor central de Deportes La Serena</title>
     <meta name="description" content="Sitio oficial de Andrés Zanini, defensor central argentino de Deportes La Serena. Estadísticas, trayectoria, videos, galería, prensa y contacto." />
     <meta name="author" content="Andrés Zanini" />
-    <link rel="canonical" href="https://andres-zanini.netlify.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://andreszanini.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
@@ -22,8 +29,9 @@
     <meta property="profile:last_name" content="Zanini" />
     <meta property="og:title" content="Andrés Zanini | Defensor central" />
     <meta property="og:description" content="Estadísticas, trayectoria, videos y contacto del defensor central de Deportes La Serena." />
-    <meta property="og:url" content="https://andres-zanini.netlify.app/" />
-    <meta property="og:image" content="https://andres-zanini.netlify.app/og-image.jpg" />
+    <meta property="og:url" content="https://andreszanini.com/" />
+    <meta property="og:image" content="https://andreszanini.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Andrés Zanini le pega a la pelota, con el 2 gigante de fondo" />
@@ -34,7 +42,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Andrés Zanini | Defensor central" />
     <meta name="twitter:description" content="Estadísticas, trayectoria, videos y contacto del defensor central de Deportes La Serena." />
-    <meta name="twitter:image" content="https://andres-zanini.netlify.app/og-image.jpg" />
+    <meta name="twitter:image" content="https://andreszanini.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Andrés Zanini le pega a la pelota, con el 2 gigante de fondo" />
 
     <!-- Datos estructurados -->
     <script type="application/ld+json">
@@ -43,28 +52,32 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://andres-zanini.netlify.app/#website",
-          "url": "https://andres-zanini.netlify.app/",
+          "@id": "https://andreszanini.com/#website",
+          "url": "https://andreszanini.com/",
           "name": "Andrés Zanini",
+          "alternateName": "andreszanini.com",
           "inLanguage": "es"
         },
         {
           "@type": "ProfilePage",
-          "@id": "https://andres-zanini.netlify.app/#profile",
-          "url": "https://andres-zanini.netlify.app/",
+          "@id": "https://andreszanini.com/#profile",
+          "url": "https://andreszanini.com/",
           "name": "Andrés Zanini | Defensor central de Deportes La Serena",
           "inLanguage": "es",
-          "isPartOf": { "@id": "https://andres-zanini.netlify.app/#website" },
-          "mainEntity": { "@id": "https://andres-zanini.netlify.app/#person" }
+          "isPartOf": { "@id": "https://andreszanini.com/#website" },
+          "mainEntity": { "@id": "https://andreszanini.com/#person" }
         },
         {
           "@type": "Person",
-          "@id": "https://andres-zanini.netlify.app/#person",
+          "@id": "https://andreszanini.com/#person",
           "name": "Andrés Zanini",
+          "alternateName": "Andres Zanini",
+          "givenName": "Andrés",
+          "familyName": "Zanini",
           "jobTitle": "Futbolista profesional",
           "description": "Defensor central argentino, jugador de Deportes La Serena.",
-          "image": "https://andres-zanini.netlify.app/og-image.jpg",
-          "url": "https://andres-zanini.netlify.app/",
+          "image": "https://andreszanini.com/og-image.jpg",
+          "url": "https://andreszanini.com/",
           "nationality": { "@type": "Country", "name": "Argentina" },
           "birthDate": "1997-01-18",
           "birthPlace": { "@type": "Place", "name": "Buenos Aires, Argentina" },
