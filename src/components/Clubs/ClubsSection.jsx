@@ -3,7 +3,7 @@ import { Box, Flex, IconButton, Image, Text } from '@chakra-ui/react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
+import { EASE, fine, focusRing, groupFine, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Clubes "Fichas en riel" ─────────────────────────────────────────
@@ -20,6 +20,7 @@ function ClubCard({ club, stage, current }) {
       as="article"
       role="listitem"
       data-card
+      data-group
       data-reveal
       direction="column"
       position="relative"
@@ -34,7 +35,6 @@ function ClubCard({ club, stage, current }) {
         ...fine({
           transition: `border-color .3s ${EASE}`,
           '&:hover': { borderColor: 'brand.bone' },
-          '&:hover [data-ring]': { transform: 'scale(1.06)' },
         }),
       }}
     >
@@ -73,7 +73,6 @@ function ClubCard({ club, stage, current }) {
           filter="grayscale(1)"
         />
         <Flex
-          data-ring
           position="relative"
           boxSize={{ base: '84px', lg: u(116) }}
           borderRadius="full"
@@ -84,6 +83,7 @@ function ClubCard({ club, stage, current }) {
           bg="brand.brown"
           boxShadow={current ? '0 0 0 6px var(--chakra-colors-brand-bgRef), 0 0 30px 4px var(--chakra-colors-brand-amberLight)' : 'none'}
           transition={`transform .35s ${EASE}`}
+          sx={groupFine({ transform: 'scale(1.06)' })}
         >
           <Image src={club.logo} alt={`Escudo de ${club.name}`} loading="lazy" boxSize={{ base: '52px', lg: u(72) }} objectFit="contain" />
         </Flex>
@@ -197,7 +197,7 @@ export default function ClubsSection() {
         </Flex>
 
         <Box aria-hidden="true" mt={{ base: '22px', lg: u(28) }} h="2px" bg="brand.amberLight" overflow="hidden">
-          <Box h="100%" bg="brand.amber" transformOrigin="left" transition={`transform .3s ${EASE}`} style={{ transform: `scaleX(${rail.progress})` }} />
+          <Box h="100%" bg="brand.amber" transformOrigin="left" transition={`transform .3s ${EASE}`} transform={`scaleX(${rail.progress})`} />
         </Box>
       </Box>
     </Box>

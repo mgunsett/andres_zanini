@@ -5,11 +5,17 @@ export const EASE_ARRAY = [0.23, 1, 0.32, 1] // la misma curva, para Framer Moti
 // Estilos que solo corren con mouse (nunca en táctil): se pasan dentro de `sx`
 export const fine = (styles) => ({ '@media (hover: hover) and (pointer: fine)': styles })
 
+// Hover de un hijo cuando el mouse está sobre el padre marcado con `data-group`
+export const groupFine = (styles) => fine({ '[data-group]:hover &': styles })
+
+// Animación CSS que se apaga con "reducir movimiento"
+export const animate = (animation) => ({ animation, _mediaReduceMotion: { animation: 'none' } })
+
 // Aro de foco visible con teclado
 export const focusRing = { outline: '2px solid', outlineColor: 'brand.dorado', outlineOffset: '3px' }
 
 // ─── Escala de escritorio ────────────────────────────────────────────
-// `--k` (styles/scale.css) es 1px del diseño de 1440×900 y crece o se achica con el
+// `--k` (theme.js) es 1px del diseño de 1440×900 y crece o se achica con el
 // ancho y el alto de la ventana. Midiendo todo con u() cada sección entra
 // completa en pantalla en cualquier monitor y con cualquier zoom.
 export const u = (n) => `calc(${n} * var(--k))`
@@ -27,8 +33,12 @@ export const sectionProps = {
   pt: { base: 16, lg: `max(72px, ${u(84)})` },
   pb: { base: 16, lg: u(40) },
 }
+// Escritorio (o tablet) apaisado, y celular apaisado
+export const DESKTOP = '@media (min-width: 62em) and (orientation: landscape)'
+export const LANDSCAPE = '@media (orientation: landscape) and (max-height: 540px)'
+
 export const screenSx = {
-  '@media (min-width: 62em) and (orientation: landscape)': {
+  [DESKTOP]: {
     minHeight: '100svh',
     display: 'flex',
     flexDirection: 'column',

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Box, Grid, Text } from '@chakra-ui/react'
+import { Box, chakra, Grid, Text } from '@chakra-ui/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { playerData } from '../../data/playerData'
@@ -19,7 +19,6 @@ gsap.registerPlugin(ScrollTrigger)
 const C = 200      // centro del radar
 const R = 140      // radio del anillo de 100
 const MIN = 50     // la escala arranca en 50 para que se noten las diferencias
-const ACCENT = 'var(--chakra-colors-brand-amber)'
 
 function point(i, n, value) {
   const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n
@@ -27,39 +26,43 @@ function point(i, n, value) {
   return [C + r * Math.cos(angle), C + r * Math.sin(angle)]
 }
 
-function Radar({ stats }) {
+function Radar({ stats, shapeRef }) {
   const n = stats.length
   const shape = (fn) => stats.map((s, i) => fn(s, i).join(',')).join(' ')
   const label = stats.map((s) => `${s.label} ${s.value}`).join(', ')
 
   return (
-    <Box as="svg" viewBox="-130 -10 660 420" w="100%" h="auto" display="block" overflow="visible" role="img" aria-label={`Radar de atributos: ${label}`}>
+    <chakra.svg viewBox="-130 -10 660 420" w="100%" h="auto" display="block" overflow="visible" role="img" aria-label={`Radar de atributos: ${label}`}>
       {[60, 70, 80, 90, 100].map((v) => (
-        <polygon key={v} points={shape((_, i) => point(i, n, v))} fill="none" stroke={ACCENT} strokeOpacity={v === 100 ? 0.4 : 0.1} />
+        <chakra.polygon key={v} points={shape((_, i) => point(i, n, v))} fill="none" stroke="brand.amber" strokeOpacity={v === 100 ? 0.4 : 0.1} />
       ))}
       {stats.map((s, i) => {
         const [x, y] = point(i, n, 100)
-        return <line key={s.label} x1={C} y1={C} x2={x} y2={y} stroke={ACCENT} strokeOpacity={0.1} />
+        return <chakra.line key={s.label} x1={C} y1={C} x2={x} y2={y} stroke="brand.amber" strokeOpacity={0.1} />
       })}
-      <polygon
-        className="radar-shape"
+      <chakra.polygon
+        ref={shapeRef}
         points={shape((s, i) => point(i, n, s.value))}
-        fill={ACCENT}
-        fillOpacity="0.9"
-        stroke={ACCENT}
-        strokeWidth="2"
+        fill="brand.amber"
+        fillOpacity={0.9}
+        stroke="brand.amber"
+        strokeWidth="2px"
       />
       {stats.map((s, i) => {
         const [x, y] = point(i, n, 118)
         const anchor = Math.abs(x - C) < 5 ? 'middle' : x > C ? 'start' : 'end'
         return (
-          <g key={s.label} fontWeight="700" textAnchor={anchor}>
-            <text className="radar-label" x={x} y={y}>{s.label.toUpperCase()}</text>
-            <text className="radar-value" x={x} y={y} dy="1.15em">{s.value}</text>
-          </g>
+          <chakra.g key={s.label} fontWeight="bold" textAnchor={anchor}>
+            <chakra.text x={x} y={y} fill="brand.gray2" fontSize={{ base: '17px', lg: '14px' }} letterSpacing={{ base: '.04em', lg: '.08em' }}>
+              {s.label.toUpperCase()}
+            </chakra.text>
+            <chakra.text x={x} y={y} dy="1.15em" fill="brand.amber" fontSize={{ base: '21px', lg: '19px' }}>
+              {s.value}
+            </chakra.text>
+          </chakra.g>
         )
       })}
-    </Box>
+    </chakra.svg>
   )
 }
 
@@ -86,6 +89,7 @@ function SeasonNumber({ stat, align }) {
 export default function StatsSection() {
   const sectionRef = useRef(null)
   const radarRef = useRef(null)
+  const shapeRef = useRef(null)
   const season = useSeasonStats()
   useReveal(sectionRef)
 
@@ -107,7 +111,7 @@ export default function StatsSection() {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
-        radarRef.current.querySelector('.radar-shape'),
+        shapeRef.current,
         { scale: 0.3, opacity: 0, svgOrigin: `${C} ${C}` },
         {
           scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out',
@@ -137,12 +141,8 @@ export default function StatsSection() {
             maxW={{ base: '520px', lg: 'none' }}
             mx="auto"
             mb={{ base: 2, lg: 0 }}
-            sx={{
-              '.radar-label': { fontSize: { base: '17px', lg: '14px' }, letterSpacing: { base: '.04em', lg: '.08em' }, fill: 'brand.gray2' },
-              '.radar-value': { fontSize: { base: '21px', lg: '19px' }, fill: 'brand.amber' },
-            }}
           >
-            <Radar stats={stats} />
+            <Radar stats={stats} shapeRef={shapeRef} />
             <Box position="absolute" left="50%" top="50%" transform="translate(-50%,-50%)" textAlign="center" pointerEvents="none" color="brand.onAmber">
               <Text fontFamily="heading" fontWeight="bold" fontSize={{ base: '48px', lg: u(76) }} lineHeight={0.9}>{average}</Text>
               <Text fontSize={{ base: '10px', lg: fs(11, 8) }} fontWeight="bold" letterSpacing="0.24em">MEDIA</Text>

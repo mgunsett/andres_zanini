@@ -129,6 +129,16 @@ const theme = extendTheme({
   },
   styles: {
     global: {
+      // --k es 1px del diseño de 1440×900 según el tamaño de la ventana (ver lib/ui.js).
+      // En mobile y tablet vale 1px y las medidas son las fijas de cada componente.
+      ':root': {
+        '--k': '1px',
+        '@media (min-width: 62em)': {
+          // mínimo 0.6px; si no, lo que permita el lado más justo de la ventana
+          '--k': 'clamp(0.6px, 100vw / 1440, 100vh / 900)',
+          '@supports (height: 1svh)': { '--k': 'clamp(0.6px, 100vw / 1440, 100svh / 900)' },
+        },
+      },
       'html, body': {
         bg: brand.dark,
         color: brand.bone,

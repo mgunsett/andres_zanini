@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { playerData } from '../../data/playerData'
 import useActiveSection from '../../hooks/useActiveSection'
 import useOverlay from '../../hooks/useOverlay'
-import { EASE, EASE_ARRAY, fine, focusRing, goTo } from '../../lib/ui'
+import { EASE, EASE_ARRAY, focusRing, goTo, groupFine, LANDSCAPE } from '../../lib/ui'
 
 // ─── Navbar "Índice a pantalla completa" ─────────────────────────────
 // Barra mínima (iniciales + dorsal, Contacto y MENÚ) con mix-blend
@@ -13,6 +13,9 @@ import { EASE, EASE_ARRAY, fine, focusRing, goTo } from '../../lib/ui'
 // contactos abajo y el retrato a la derecha (arriba en mobile).
 
 const MotionBox = motion(Box)
+
+// Con lugar a lo ancho, los links van a la izquierda y el retrato a la derecha
+const TWO_COLUMNS = '@media (min-width: 62em), (orientation: landscape) and (max-height: 540px)'
 
 const navLinks = [
   { label: 'Inicio',       href: '#hero' },
@@ -142,10 +145,9 @@ export default function NavbarIndex() {
             sx={{
               gridTemplateColumns: '1fr',
               gridTemplateRows: 'auto 1fr',
-              '@media (min-width: 62em), (orientation: landscape) and (max-height: 540px)': {
+              [TWO_COLUMNS]: {
                 gridTemplateColumns: '1.25fr 1fr',
                 gridTemplateRows: 'minmax(0, 1fr)',
-                '& .menu-pic': { order: 0, height: 'auto', minHeight: 0 },
               },
             }}
             initial={{ opacity: 1 }}
@@ -173,7 +175,7 @@ export default function NavbarIndex() {
               pt={{ base: '22px', lg: '90px' }}
               pb={{ base: '30px', lg: '40px' }}
               px={{ base: 5, lg: 12 }}
-              sx={{ '@media (orientation: landscape) and (max-height: 540px)': { paddingTop: '64px', paddingBottom: '20px' } }}
+              sx={{ [LANDSCAPE]: { paddingTop: '64px', paddingBottom: '20px' } }}
             >
               <Box my={{ base: 0, lg: 'auto' }}>
                 {navLinks.map((l, i) => {
@@ -194,10 +196,8 @@ export default function NavbarIndex() {
                       fontSize={{ base: 'min(11vw, 7.2vh)', lg: 'clamp(40px, min(5.6vw, 10vh), 92px)' }}
                       _hover={{ textDecoration: 'none' }}
                       _focusVisible={{ ...focusRing, outlineOffset: '-2px' }}
-                      sx={{
-                        ...fine({ '&:not([aria-current]):hover .lbl': { color: 'brand.dorado' } }),
-                        '@media (orientation: landscape) and (max-height: 540px)': { fontSize: '10vh' },
-                      }}
+                      data-group
+                      sx={{ [LANDSCAPE]: { fontSize: '10vh' } }}
                     >
                       <MotionBox
                         as="small"
@@ -215,12 +215,11 @@ export default function NavbarIndex() {
                       </MotionBox>
                       <MotionBox
                         as="span"
-                        className="lbl"
                         display="inline-block"
                         color={on ? 'transparent' : 'brand.amber'}
                         sx={on
                           ? { WebkitTextStroke: '1.5px var(--chakra-colors-brand-amber)' }
-                          : { transition: 'color .3s' }}
+                          : { transition: 'color .3s', ...groupFine({ color: 'brand.dorado' }) }}
                         initial={{ y: '105%' }}
                         animate={{ y: 0 }}
                         transition={t(0.25 + i * 0.05)}
@@ -254,7 +253,8 @@ export default function NavbarIndex() {
               </Box>
             </Flex>
 
-            <Box className="menu-pic" position="relative" overflow="hidden" bg="brand.dark" order={-1} h="30vh" minH="190px">
+            <Box position="relative" overflow="hidden" bg="brand.dark" order={-1} h="30vh" minH="190px"
+              sx={{ [TWO_COLUMNS]: { order: 0, height: 'auto', minHeight: 0 } }}>
               <MotionBox
                 as="img"
                 src={playerData.menuPortrait}

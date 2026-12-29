@@ -2,7 +2,7 @@ import { Box, Flex, Grid, Image, Link, Text } from '@chakra-ui/react'
 import { FiArrowUp } from 'react-icons/fi'
 import logoSportfolio from '@assets/logo_sportfolio.webp'
 import { playerData } from '../../data/playerData'
-import { EASE, fine, focusRing, goTo } from '../../lib/ui'
+import { EASE, fine, focusRing, goTo, groupFine } from '../../lib/ui'
 
 // ─── Footer "Escudos" ────────────────────────────────────────────────
 // Una fila con los escudos de su carrera (el actual en color y subrayado) y
@@ -12,25 +12,17 @@ function Crest({ club, current }) {
   return (
     <Box
       as="li"
+      data-group
       position="relative"
       listStyleType="none"
-      sx={{
-        img: {
-          filter: current ? 'none' : 'grayscale(1) brightness(1.2)',
-          opacity: current ? 1 : 0.55,
-          transition: `opacity .35s ${EASE}, transform .35s ${EASE}`,
-        },
-        ...fine({
-          '&:hover img': { filter: 'none', opacity: 1, transform: 'translateY(-3px)' },
-          '&:hover .tip': { opacity: 1 },
-        }),
-      }}
       _after={current ? { content: '""', position: 'absolute', left: '20%', right: '20%', bottom: '-12px', h: '2px', bg: 'brand.amber' } : undefined}
     >
-      <Image src={club.logo} alt={club.name} loading="lazy" boxSize={{ base: '34px', lg: 'clamp(36px, 3.6vw, 54px)' }} objectFit="contain" />
+      <Image src={club.logo} alt={club.name} loading="lazy" boxSize={{ base: '34px', lg: 'clamp(36px, 3.6vw, 54px)' }} objectFit="contain"
+        filter={current ? 'none' : 'grayscale(1) brightness(1.2)'} opacity={current ? 1 : 0.55}
+        transition={`opacity .35s ${EASE}, transform .35s ${EASE}`}
+        sx={groupFine({ filter: 'none', opacity: 1, transform: 'translateY(-3px)' })} />
       <Text
         as="span"
-        className="tip"
         aria-hidden="true"
         display={{ base: 'none', lg: 'block' }}
         position="absolute"
@@ -48,6 +40,7 @@ function Crest({ club, current }) {
         opacity={0}
         pointerEvents="none"
         transition={`opacity .25s ${EASE}`}
+        sx={groupFine({ opacity: 1 })}
       >
         {club.name} · {club.years}
       </Text>

@@ -18,7 +18,7 @@ function Landing() {
   return (
     <Box bg="brand.dark" overflowX="clip">
       <NavbarIndex />
-      <main>
+      <Box as="main">
         <Hero />
         <StatsSection />
         <ClubsSection />
@@ -26,7 +26,7 @@ function Landing() {
         <GallerySection />
         <PressSection />
         <ContactSection />
-      </main>
+      </Box>
       <Footer />
     </Box>
   )

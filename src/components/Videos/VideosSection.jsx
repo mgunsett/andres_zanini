@@ -6,7 +6,7 @@ import { FiX } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useOverlay from '../../hooks/useOverlay'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
+import { EASE, focusRing, groupFine, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Videos "Temporadas" ─────────────────────────────────────────────
@@ -39,6 +39,7 @@ function SeasonVideo({ video, first, onOpen }) {
       <Box
         as="button"
         type="button"
+        data-group
         onClick={() => onOpen(video)}
         aria-label={`Ver video: ${video.title}, ${video.club}`}
         position="relative"
@@ -52,16 +53,12 @@ function SeasonVideo({ video, first, onOpen }) {
         sx={{
           aspectRatio: { base: '4 / 4.4', md: '4 / 5', lg: 'auto' },
           height: { lg: u(440) },
-          ...fine({
-            '&:hover .cover': { transform: 'scale(1.05)' },
-            '&:hover .play': { transform: 'scale(1.1)' },
-          }),
         }}
       >
-        <Image className="cover" src={video.cover} alt="" loading="lazy" w="100%" h="100%" objectFit="cover" objectPosition="50% 20%" transition={`transform .6s ${EASE}`} />
+        <Image src={video.cover} alt="" loading="lazy" w="100%" h="100%" objectFit="cover" objectPosition="50% 20%" transition={`transform .6s ${EASE}`}
+          sx={groupFine({ transform: 'scale(1.05)' })} />
         <Box position="absolute" inset={0} bg="linear-gradient(transparent 50%, rgba(11,8,9,0.94))" />
         <Flex
-          className="play"
           position="absolute"
           top={4}
           right={4}
@@ -73,6 +70,7 @@ function SeasonVideo({ video, first, onOpen }) {
           border="1.5px solid"
           borderColor="white"
           transition={`transform .3s ${EASE}`}
+          sx={groupFine({ transform: 'scale(1.1)' })}
         >
           <Box as={FaPlay} fontSize="16px" ml="3px" />
         </Flex>
@@ -142,7 +140,8 @@ function VideoModal({ video, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <AspectRatio ratio={9 / 16}>
-          <iframe
+          <Box
+            as="iframe"
             src={`https://www.instagram.com/reel/${video.instagramId}/embed`}
             title={video.title}
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"

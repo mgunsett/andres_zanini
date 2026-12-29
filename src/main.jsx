@@ -7,8 +7,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import theme from './theme'
 import App from './App'
-import './styles/technor.css'
-import './styles/scale.css'
+import Fonts from './styles/Fonts'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -30,6 +29,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <ChakraProvider theme={theme}>
+        <Fonts />
         <App />
       </ChakraProvider>
     </BrowserRouter>

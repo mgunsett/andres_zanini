@@ -3,7 +3,7 @@ import { Box, Flex, Grid, Image, Text } from '@chakra-ui/react'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
+import { EASE, fine, focusRing, groupFine, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Contacto "Tarjetas grandes" ─────────────────────────────────────
@@ -30,6 +30,7 @@ function ContactCard({ card }) {
   return (
     <Flex
       as="a"
+      data-group
       data-reveal
       href={card.url}
       target="_blank"
@@ -46,7 +47,6 @@ function ContactCard({ card }) {
       sx={fine({
         transition: `background .35s ${EASE}`,
         '&:hover': { bg: highlight ? 'brand.orange' : '#241917' },
-        '&:hover .arrow': { transform: 'rotate(45deg)' },
       })}
     >
       <Grid
@@ -59,7 +59,7 @@ function ContactCard({ card }) {
         pointerEvents="none"
         opacity={highlight ? 0.22 : 0.08}
         color="brand.amber"
-        sx={{ img: { filter: highlight ? 'grayscale(1) brightness(.4)' : 'grayscale(1) brightness(1.6)' } }}
+        filter={card.icon ? 'none' : `grayscale(1) brightness(${highlight ? 0.4 : 1.6})`}
       >
         <Logo card={card} size={{ base: '140px', lg: u(200) }} />
       </Grid>
@@ -69,8 +69,8 @@ function ContactCard({ card }) {
           bg={highlight ? 'brand.dark' : 'brand.bgRef'} color="brand.amber">
           <Logo card={card} size={{ base: '28px', lg: u(30) }} />
         </Grid>
-        <Grid className="arrow" aria-hidden="true" boxSize={{ base: '48px', lg: u(50) }} placeItems="center" borderRadius="full" border="1.5px solid currentColor"
-          fontSize="20px" transition={`transform .35s ${EASE}`}>
+        <Grid aria-hidden="true" boxSize={{ base: '48px', lg: u(50) }} placeItems="center" borderRadius="full" border="1.5px solid currentColor"
+          fontSize="20px" transition={`transform .35s ${EASE}`} sx={groupFine({ transform: 'rotate(45deg)' })}>
           <FiArrowUpRight />
         </Grid>
       </Flex>

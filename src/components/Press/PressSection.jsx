@@ -3,7 +3,7 @@ import { Box, Grid, Image, Text } from '@chakra-ui/react'
 import { FiArrowUpRight } from 'react-icons/fi'
 import { playerData } from '../../data/playerData'
 import useReveal from '../../hooks/useReveal'
-import { EASE, fine, focusRing, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
+import { EASE, fine, focusRing, groupFine, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
 // ─── Prensa "Titulares" ──────────────────────────────────────────────
@@ -15,6 +15,7 @@ function Headline({ note }) {
     <Box as="li" data-reveal listStyleType="none">
       <Grid
         as="a"
+        data-group
         href={note.url}
         target="_blank"
         rel="noopener noreferrer"
@@ -31,14 +32,12 @@ function Headline({ note }) {
         sx={fine({
           transition: `background .3s ${EASE}, color .3s ${EASE}`,
           '&:hover': { bg: 'brand.amber', color: 'brand.onAmber' },
-          '&:hover .date, &:hover .arrow': { color: 'brand.onAmber' },
-          '&:hover .arrow': { transform: 'rotate(45deg)' },
         })}
       >
         <Image src={note.logo} alt="" loading="lazy" boxSize={{ base: '48px', lg: u(72) }} borderRadius="12px" objectFit="cover" bg="white" />
         <Box>
           <Text fontSize={{ base: '12px', lg: fs(13) }} fontWeight="bold" letterSpacing="0.18em" textTransform="uppercase">{note.outlet}</Text>
-          <Text className="date" mt="6px" fontSize={{ base: '11px', lg: fs(11) }} letterSpacing="0.16em" textTransform="uppercase" color="brand.gray">{note.date}</Text>
+          <Text sx={groupFine({ color: 'brand.onAmber' })} mt="6px" fontSize={{ base: '11px', lg: fs(11) }} letterSpacing="0.16em" textTransform="uppercase" color="brand.gray">{note.date}</Text>
         </Box>
         <Text
           as="h3"
@@ -53,7 +52,6 @@ function Headline({ note }) {
           {note.title}
         </Text>
         <Grid
-          className="arrow"
           aria-hidden="true"
           boxSize={{ base: '40px', lg: u(54) }}
           placeItems="center"
@@ -62,6 +60,7 @@ function Headline({ note }) {
           color="brand.amber"
           fontSize="20px"
           transition={`transform .3s ${EASE}`}
+          sx={groupFine({ color: 'brand.onAmber', transform: 'rotate(45deg)' })}
         >
           <FiArrowUpRight />
         </Grid>
