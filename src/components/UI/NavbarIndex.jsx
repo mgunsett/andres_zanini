@@ -7,12 +7,6 @@ import useOverlay from '../../hooks/useOverlay'
 import useScrolled from '../../hooks/useScrolled'
 import { EASE, EASE_ARRAY, focusRing, goTo, groupFine, LANDSCAPE } from '../../lib/ui'
 
-// ─── Navbar "Índice a pantalla completa" ─────────────────────────────
-// Barra mínima (iniciales + dorsal, Contacto y MENÚ). Arriba de todo y con el
-// menú abierto usa mix-blend difference, así se lee sobre cualquier fondo; al
-// hacer scroll aparece detrás una capa oscura con blur. El menú abre a pantalla
-// completa: links gigantes numerados con la sección activa en contorno,
-// contactos abajo y el retrato a la derecha (arriba en mobile).
 
 const MotionBox = motion(Box)
 
@@ -249,26 +243,7 @@ export default function NavbarIndex() {
                   )
                 })}
 
-                <MotionBox
-                  mt={{ base: '22px', lg: '34px' }}
-                  display="flex"
-                  flexWrap="wrap"
-                  gap="14px 28px"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={t(0.6, 0.6)}
-                >
-                  {contacts.map((c) => (
-                    <Box key={c.url}>
-                      <Text fontSize="9px" letterSpacing="0.24em" textTransform="uppercase" color="brand.gray" mb="4px">
-                        {c.role}
-                      </Text>
-                      <Link href={c.url} isExternal fontSize="12px" fontWeight="bold" letterSpacing="0.08em" color="brand.amber" _focusVisible={focusRing}>
-                        {c.name}
-                      </Link>
-                    </Box>
-                  ))}
-                </MotionBox>
+               
               </Box>
             </Flex>
 
@@ -299,9 +274,7 @@ export default function NavbarIndex() {
                 justify="space-between"
               >
                 <Box>
-                  <Text fontSize="11px" letterSpacing="0.24em" textTransform="uppercase" opacity={0.8}>
-                    {playerData.position} · #{playerData.number}
-                  </Text>
+                  
                   <Text fontWeight="bold" textTransform="uppercase" lineHeight={0.95} fontSize={{ base: '34px', lg: '56px' }}>
                     {playerData.name}<br />{playerData.fullName}
                   </Text>

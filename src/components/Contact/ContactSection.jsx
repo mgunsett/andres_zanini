@@ -6,18 +6,15 @@ import useReveal from '../../hooks/useReveal'
 import { EASE, fine, focusRing, groupFine, contentW, fs, screenSx, sectionProps, sectionPx, u } from '../../lib/ui'
 import SectionHeading from '../UI/SectionHeading'
 
-// ─── Contacto "Tarjetas grandes" ─────────────────────────────────────
-// 2x2, toda la tarjeta es el link. Arriba las redes, abajo el representante
-// (resaltado en naranja) y marketing. De fondo, el logo de cada uno en gris.
 
 const [instagram, transfermarkt] = playerData.socialMedia
 const [agent, marketing] = playerData.contact
 
 const cards = [
-  { role: `Directo con ${playerData.name}`, name: instagram.label, detail: instagram.handle, url: instagram.url, icon: instagram.icon },
-  { role: 'Ficha profesional', name: transfermarkt.label, detail: 'Trayectoria y valor de mercado', url: transfermarkt.url, image: transfermarkt.image },
-  { role: agent.title, name: agent.label, detail: `${agent.handle} · ${agent.scope}`, url: agent.url, image: agent.image, highlight: true },
-  { role: marketing.title, name: marketing.label, detail: `${marketing.handle} · ${marketing.scope}`, url: marketing.url, image: marketing.image },
+  { role: `Personal`, name: instagram.label, detail: instagram.handle, url: instagram.url, icon: instagram.icon },
+  { role: 'Ficha profesional', name: transfermarkt.label, detail: '/andres-zanini', url: transfermarkt.url, image: transfermarkt.image },
+  { role: agent.title, name: agent.label, detail: `${agent.handle}`, url: agent.url, image: agent.image, highlight: true },
+  { role: marketing.title, name: marketing.label, detail: `${marketing.handle}`, url: marketing.url, image: marketing.image },
 ]
 
 function Logo({ card, size }) {

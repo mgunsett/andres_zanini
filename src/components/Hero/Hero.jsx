@@ -8,14 +8,6 @@ import useSeasonStats from '../../hooks/useSeasonStats'
 import { animate, DESKTOP, EASE, fs, LANDSCAPE, u } from '../../lib/ui'
 import MatchBox from './MatchBox'
 
-// ─── Hero "Dorsal gigante" ───────────────────────────────────────────
-// El dorsal en contorno ocupa toda la pantalla y el jugador sale por delante.
-// Nombre abajo a la izquierda; ficha y partidos a la derecha (en mobile, la
-// ficha abajo en tres columnas y los partidos en una franja al pie).
-//
-// Las props de Chakra son el diseño vertical (celular y tablet). DESKTOP y
-// LANDSCAPE ajustan escritorio y celular apaisado, donde también pesa el alto.
-
 const numIn    = keyframes`from{opacity:0;transform:translate(-50%,-46%) scale(1.12)}`
 const playerIn = keyframes`from{opacity:0;transform:translate(-50%,8%)}`
 const rise     = keyframes`from{opacity:0;transform:translateY(28px)}`
@@ -140,7 +132,7 @@ export default function Hero() {
             </Text>
           </Text>
           <Text mt="14px" display="flex" alignItems="center" gap="12px" fontSize="13px" fontWeight="bold" letterSpacing="0.25em"
-            textTransform="uppercase" color="brand.dorado" {...riseIn(0.8)} _before={{ content: '""', w: '40px', h: '2px', bg: 'currentColor' }}>
+            textTransform="uppercase" color="brand.dorado" {...riseIn(0.8)} >
             {playerData.position}
           </Text>
         </Box>
@@ -173,11 +165,7 @@ export default function Hero() {
           {summary && <Fact label="Temporada" delay={1}>{summary}</Fact>}
         </Grid>
 
-        <Box aria-hidden="true" display="none" position="absolute" left="50%" bottom="22px" transform="translateX(-50%)" zIndex={7}
-          fontSize="10px" letterSpacing="0.3em" color="brand.gray" sx={{ [DESKTOP]: { display: 'block' } }}
-          _after={{ content: '""', display: 'block', w: '1px', h: '28px', mt: 2, mx: 'auto', bg: 'brand.amber', ...animate(`${cue} 1.8s ${EASE} infinite`) }}>
-          SCROLL
-        </Box>
+        
       </Box>
 
       <MatchBox
